@@ -1,9 +1,10 @@
-import {BrowserRouter as Router} from "react-router-dom";
+import {BrowserRouter as Router, Route, Routes} from "react-router-dom";
 import {Navbar} from './components/Navbar';
 import {Footer} from "./components/Footer";
 import {Header} from './components/Header'
-import {EntryPageImageDisplay} from "./components/EntryPageImageDisplay";
 import {HomePage} from "./views/HomePage.tsx";
+import {AustriaPage} from "./views/AustriaPage.tsx";
+import {RomaniPage} from "./views/RomaniPage.tsx";
 
 function App() {
     return (
@@ -21,7 +22,8 @@ function App() {
                     background: "yellow"
                 }}>
                     <aside style={{
-                        flex: "0 0 240px"
+                        flex: "0 0 240px",
+                        borderRight: "2px solid black"
                     }}>
                         <Navbar/>
                     </aside>
@@ -31,7 +33,11 @@ function App() {
                         background: "orange",
                         overflow: "auto"
                     }}>
-                        <HomePage></HomePage>
+                        <Routes>
+                            <Route index element={<HomePage />} />
+                            <Route path="austria" element={<AustriaPage/>} />
+                            <Route path="romani" element={<RomaniPage/>} />
+                        </Routes>
                         <Footer/>
                     </div>
                 </div>
