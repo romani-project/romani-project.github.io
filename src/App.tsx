@@ -1,48 +1,51 @@
 import {BrowserRouter as Router, Route, Routes} from "react-router-dom";
+import {Flex, Container, Box} from '@chakra-ui/react';
+import {useMediaQuery} from "react-responsive";
+
 import {Navbar} from './components/Navbar';
 import {Footer} from "./components/Footer";
 import {Header} from './components/Header'
-import {HomePage} from "./views/HomePage.tsx";
-import {AustriaPage} from "./views/AustriaPage.tsx";
-import {RomaniPage} from "./views/RomaniPage.tsx";
+import {HomePage} from "./views/HomePage";
+import {AustriaPage} from "./views/AustriaPage";
+import {RomaniPage} from "./views/RomaniPage";
+import {MobileHeader} from "./components/MobileHeader";
+import {HistoryPage} from "./views/HistoryPage.tsx";
+import {fetchData} from "./services/strapiService.ts";
 
 function App() {
+
+    console.log('trying to fetch data in main app..')
+    fetchData();
+
+    const isMobileDevice = useMediaQuery({query: '(max-width: 768px)'});
+
     return (
-        <div className="container" style={{
-            display: "flex",
-            flexDirection: "column",
-            height: "100%",
-            background: "green"
-        }}>
+        <Container maxW="container.xl" p={0} h="100vh" display="flex" flexDirection="column">
             <Router>
-                <Header/>
-                <div className="main" style={{
-                    overflow: "hidden",
-                    display: "flex",
-                    background: "yellow"
-                }}>
-                    <aside style={{
-                        flex: "0 0 240px",
-                        borderRight: "2px solid black"
-                    }}>
-                        <Navbar/>
-                    </aside>
-                    <div style={{
-                        display: "flex",
-                        flexDirection: "column",
-                        background: "orange",
-                        overflow: "auto"
-                    }}>
+                {isMobileDevice ? <MobileHeader/> : <Header/>}
+                <Flex overflow="hidden">
+                    {!isMobileDevice && (
+                        <Box
+                            as="aside"
+                            flex="0 0 320px"
+                            borderRight="2px solid black"
+                        >
+                            <Navbar/>
+                        </Box>
+                    )}
+                    <Flex direction="column" flex="1" overflow="auto">
+                        {isMobileDevice && <Navbar/>}
                         <Routes>
-                            <Route index element={<HomePage />} />
-                            <Route path="austria" element={<AustriaPage/>} />
-                            <Route path="romani" element={<RomaniPage/>} />
+                            <Route index element={<HomePage/>}/>
+                            <Route path="austria" element={<AustriaPage/>}/>
+                            <Route path="romanes" element={<RomaniPage/>}/>
+                            <Route path="history" element={<HistoryPage/>}/>
                         </Routes>
                         <Footer/>
-                    </div>
-                </div>
+                    </Flex>
+                </Flex>
             </Router>
-        </div>
+        </Container>
     );
 }
 

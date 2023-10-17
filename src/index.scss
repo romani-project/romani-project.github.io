@@ -1,5 +1,19 @@
 html, body {
+  font-family: Arial, sans-serif;
   margin: 0;
   height: 100%;
 }
 
+a, a:hover, a:focus, a:active {
+  text-decoration: none; /* removes the underline */
+  color: black;          /* sets the text color to black */
+}
+
+a:hover {
+  background-color: rgba(0, 0, 0, 0.1); /* a light gray background color when hovering */
+}
+
+/* This will affect any scrollable element */
+::-webkit-scrollbar {
+  display: none; /* This will hide the scrollbar in Webkit browsers */
+}

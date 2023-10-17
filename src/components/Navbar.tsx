@@ -1,16 +1,48 @@
-import { useTranslation } from 'react-i18next';
-import { Link } from "react-router-dom";
+import {useTranslation} from 'react-i18next';
+import {NavLink} from 'react-router-dom';
+import {Link} from '@chakra-ui/react';
 
 export function Navbar() {
-    const { t } = useTranslation();
+    const {t} = useTranslation();
+
+    const linkStyles = {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'start',
+        fontSize: '20px',
+        paddingLeft: '20px',
+        borderBottom: '2px solid black',
+        transition: 'background 0.3s ease',
+        height: '60px',
+        minHeight: '60px',
+    };
+
+    const NavItem = ({to, children, sx={}}) => (
+        <Link as={NavLink} to={to} end sx={{...linkStyles, ...sx}}>
+            {children}
+        </Link>
+    );
+
     return (
-        <div className="navbar">
-            <div className="navbar-title">Archiv</div>
-            <Link className="navbar-link" to="/romanes">{t('romanes')}</Link>
-            <Link className="navbar-link" to="/dialects">{t('dialects')}</Link>
-            <Link className="navbar-link" to="/history">{t('history')}</Link>
-            <Link className="navbar-link" to="/culture">{t('culture')}</Link>
-            <Link className="navbar-link" to="/publication">{t('publications')}</Link>
-        </div>
+        <>
+            <NavItem
+                to="/"
+                sx={{
+                    fontSize: '60px',
+                    height: '160px',
+                    minHeight: '160px',
+                    alignItems: 'flex-end',
+                    paddingBottom: '20px'
+                }}
+            >
+                {t('archive')}
+            </NavItem>
+            <NavItem to="/romanes">{t('romanes')}</NavItem>
+            <NavItem to="/austria">{t('austria')}</NavItem>
+            <NavItem to="/dialects">{t('dialects')}</NavItem>
+            <NavItem to="/history">{t('history')}</NavItem>
+            <NavItem to="/culture">{t('culture')}</NavItem>
+            <NavItem to="/publications">{t('publications')}</NavItem>
+        </>
     );
 }
