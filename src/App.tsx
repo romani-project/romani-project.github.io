@@ -1,5 +1,5 @@
 import {BrowserRouter as Router, Route, Routes} from "react-router-dom";
-import {Flex, Container, Box} from '@chakra-ui/react';
+import {Box, Container, Flex} from '@chakra-ui/react';
 import {useMediaQuery} from "react-responsive";
 
 import {Navbar} from './components/Navbar';
@@ -11,11 +11,12 @@ import {RomaniPage} from "./views/RomaniPage";
 import {MobileHeader} from "./components/MobileHeader";
 import {HistoryPage} from "./views/HistoryPage.tsx";
 import {fetchData} from "./services/strapiService.ts";
+import {EndpointTypes} from "./services/strapiConsts.ts";
 
 function App() {
 
     console.log('trying to fetch data in main app..')
-    fetchData();
+    const romaniLanguage = fetchData(EndpointTypes.RomaniLanguageGerman);
 
     const isMobileDevice = useMediaQuery({query: '(max-width: 768px)'});
 

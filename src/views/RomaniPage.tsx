@@ -1,7 +1,19 @@
-import {Box, Heading, Text} from '@chakra-ui/react';
+import {Box, Text} from '@chakra-ui/react';
 import {RomaniLanguage} from "../components/RomaniLanguage.tsx";
+import useStrapiData from '../services/useStrapiData.ts';
+import {EndpointTypes} from "../services/strapiConsts.ts";
 
 export const RomaniPage = () => {
+    const {data, isLoading, error} = useStrapiData(EndpointTypes.RomaniLanguageGerman);
+
+    if (isLoading) {
+        return <Text>Loading data...</Text>;
+    }
+
+    if (error) {
+        return <Text>Error fetching data: {error.message}</Text>;
+    }
+
     return (
         <Box>
             <Text fontSize="60px" paddingLeft="40px"> Romani Sprache </Text>
@@ -15,30 +27,15 @@ export const RomaniPage = () => {
                 Mittelalter in Europa präsent und ist heute fester Bestandteil der europäischen Sprachenvielfalt. Die im
                 Folgenden aufgelisteten sieben Factsheets skizzieren das Romanes in seiner Gesamtheit.
             </Text>
-            <RomaniLanguage
-                headerContent="Romani Long Text Europas Bla"
-                textContent="...befasst sich mit der genetischen Zugehörig- keit sowie der Wissenschafts-
-                und Sprach-geschichte des Romani und der Romani-Linguistik."
-                downloadLink="https://google.com">
-            </RomaniLanguage>
-            <RomaniLanguage
-                headerContent="Wörter"
-                textContent="...befasst sich mit der genetischen Zugehörig- keit sowie der Wissenschafts-
-                und Sprach-geschichte des Romani und der Romani-Linguistik."
-                downloadLink="https://google.com">
-            </RomaniLanguage>
-            <RomaniLanguage
-                headerContent="Laute"
-                textContent="...befasst sich mit der genetischen Zugehörig- keit sowie der Wissenschafts-
-                und Sprach-geschichte des Romani und der Romani-Linguistik."
-                downloadLink="https://google.com">
-            </RomaniLanguage>
-            <RomaniLanguage
-                headerContent="Wörter"
-                textContent="...befasst sich mit der genetischen Zugehörig- keit sowie der Wissenschafts-
-                und Sprach-geschichte des Romani und der Romani-Linguistik."
-                downloadLink="https://google.com">
-            </RomaniLanguage>
+
+            {data && data.map((item, index) => (
+                <RomaniLanguage
+                    key={index}
+                    headerContent={item.TextTitle}
+                    textContent={item.TextDescription}
+                    downloadLink={item.pdfUrl}
+                />
+            ))}
         </Box>
     );
 };

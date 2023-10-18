@@ -1,3 +1,9 @@
 export const StrapiConsts = {
-    apiUrl: 'https://mlg-manager.com/api',
+    Url: 'https://mlg-manager.com',
+    Api: 'api'
+}
+
+export enum EndpointTypes {
+    RomaniLanguageGerman,
+    RomaniLanguageEnglish
 }

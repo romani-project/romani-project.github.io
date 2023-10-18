@@ -1,57 +1,44 @@
-import axios from 'axios';
+import {getRequest} from "./getRequest.ts";
+import {EndpointTypes} from './strapiConsts.ts';
+import {StrapiQueries} from "./strapiQueries.ts";
+import {ExtractRomaniLanguage} from './strapiDataExtractor.ts'
 import {StrapiConsts} from "./strapiConsts.ts";
 
-const endpoints = {
-    ,
-    // ... other endpoints
-};
+export const fetchData = async (endpointType: EndpointTypes) => {
+    let url = StrapiConsts.Url;
+    url = url.concat('/', StrapiConsts.Api);
 
-const getRequest = async (url) => {
-    try {
-        const response = await axios.get(url);
-        return response.data;
-    } catch (error) {
-        console.error(`An error occurred while fetching data: ${error.message}`);
-        throw error;
+    let extractor: (item: any) => never;
+
+    switch (endpointType) {
+        case EndpointTypes.RomaniLanguageGerman:
+            console.log('german');
+            url = url.concat('/', StrapiQueries.romaLanguageQueryGerman);
+            extractor = ExtractRomaniLanguage;
+            break;
+        case EndpointTypes.RomaniLanguageEnglish:
+            console.log('english');
+            url = url.concat('/', StrapiQueries.romaLanguageQueryEnglish);
+            extractor = ExtractRomaniLanguage;
+            break;
+        default:
+            console.warn("Invalid EndpointType");
+            return;
     }
-};
 
-// Function to extract desired data from response
-const extractData = (item) => {
-    if (!item.attributes) {
-        throw new Error('Invalid data structure');
-    }
-
-    const { TextTitle, TextDescription, TextPDF } = item.attributes;
-    const textPdfUrl = TextPDF.data[0].attributes.url;
-
-    console.log('---------------------------------------------')
-    const pdfUrl = TextPDF && TextPDF.data && TextPDF.data.length > 0
-        ? TextPDF.data[0].attributes.url
-        : null;
-
-    return {
-        TextTitle,
-        TextDescription,
-        pdfUrl: pdfUrl ? `${StrapiConsts.ApiUrl}${pdfUrl}` : null,
-    };
-};
-
-export const fetchData = async () => {
-
-
-    const url = `${API_URL}/${endpoints.romaniSprache}`;
-    console.log(url);
+    console.log(`Fetching data using url: ${url} and extractor: ${extractor}`);
 
     const response = await getRequest(url);
     const data = response.data;
-
 
     if (!data || !Array.isArray(data)) {
         throw new Error('Unexpected response data');
     }
 
+    if (!extractor) {
+        throw new Error('No extractor function defined for the provided endpointType');
+    }
 
-    return data.map(extractData);
+    return data.map(extractor);
 };
 

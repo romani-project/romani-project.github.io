@@ -2,6 +2,7 @@ import { Flex, Text, Box, Link, useMediaQuery } from '@chakra-ui/react';
 import { DownloadIcon } from '@chakra-ui/icons';
 
 export const RomaniLanguage = ({headerContent, textContent, downloadLink}) => {
+
     const [isMobile] = useMediaQuery("(max-width: 750px)");
 
     return (
