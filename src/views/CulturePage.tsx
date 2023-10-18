@@ -1,5 +1,0 @@
-export const CulturePage = () => {
-    return (
-        <></>
-    );
-};

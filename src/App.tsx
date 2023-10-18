@@ -5,19 +5,15 @@ import {useMediaQuery} from "react-responsive";
 import {Navbar} from './components/Navbar';
 import {Footer} from "./components/Footer";
 import {Header} from './components/Header'
-import {HomePage} from "./views/HomePage";
-import {AustriaPage} from "./views/AustriaPage";
-import {RomaniPage} from "./views/RomaniPage";
+import {HomePage} from "./pages/HomePage";
+import {AustriaPage} from "./pages/AustriaPage";
+import {RomaniPage} from "./pages/RomaniPage";
 import {MobileHeader} from "./components/MobileHeader";
-import {HistoryPage} from "./views/HistoryPage.tsx";
-import {fetchData} from "./services/strapiService.ts";
-import {EndpointTypes} from "./services/strapiConsts.ts";
+import {HistoryPage} from "./pages/HistoryPage.tsx";
+import {CulturePage} from "./pages/CulturePage.tsx";
+import {PublicationsPage} from "./pages/PublicationsPage.tsx";
 
 function App() {
-
-    console.log('trying to fetch data in main app..')
-    const romaniLanguage = fetchData(EndpointTypes.RomaniLanguageGerman);
-
     const isMobileDevice = useMediaQuery({query: '(max-width: 768px)'});
 
     return (
@@ -41,6 +37,8 @@ function App() {
                             <Route path="austria" element={<AustriaPage/>}/>
                             <Route path="romanes" element={<RomaniPage/>}/>
                             <Route path="history" element={<HistoryPage/>}/>
+                            <Route path="culture" element={<CulturePage/>}/>
+                            <Route path="publications" element={<PublicationsPage/>}/>
                         </Routes>
                         <Footer/>
                     </Flex>
