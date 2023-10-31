@@ -21,10 +21,48 @@ export const ExtractContenBlock = (item) => {
     };
 }
 
-export const ExtractRomaHistory = (item) => {
+
+export const ExtractContentBlockAccordion = (item) => {
     if (!item.attributes) {
         throw new Error('Invalid data structure');
     }
 
+    // Extracting Title and Description
+    const { TextTitle, TextDescription } = item.attributes;
 
-}
+    // Initialize an empty array for all PDFs
+    let allPdfs = [];
+
+    // Check and add TextPDF URL if available
+    if (item.attributes.TextPDF?.data?.[0]?.attributes) {
+        const textPdfAttributes = item.attributes.TextPDF.data[0].attributes;
+        allPdfs.push({
+            name: textPdfAttributes.name,
+            link: `${StrapiConsts.Url}${textPdfAttributes.url}`
+        });
+    }
+
+    // Extract PDF data from Documents array, filtering out any null or undefined PDF data
+    const documentPdfs = item.attributes.Documents
+        .map(doc => {
+            const pdfAttributes = doc.PDF.data?.attributes;
+            if (pdfAttributes) {
+                return {
+                    name: pdfAttributes.name,
+                    link: `${StrapiConsts.Url}${pdfAttributes.url}`
+                };
+            }
+            return null;
+        })
+        .filter(pdf => pdf); // Ensure only valid objects are included
+
+    // Combine both TextPDF and Document PDFs
+    allPdfs = [...allPdfs, ...documentPdfs];
+
+    // Returning the extracted data
+    return {
+        Title: TextTitle,
+        Info: TextDescription,
+        PdfData: allPdfs
+    };
+};

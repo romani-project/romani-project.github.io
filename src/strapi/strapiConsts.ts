@@ -9,5 +9,7 @@ export enum EndpointTypes {
     RomaniAustriaGerman,
     RomaniAustriaEnglish,
     RomaniHistoryGerman,
-    RomaniHistoryEnglish
+    RomaniHistoryEnglish,
+    RomaniCultureGerman,
+    RomanicultureEnglish,
 }

@@ -1,7 +1,7 @@
 import {getRequest} from "../utils/getRequest.ts";
 import {EndpointTypes} from './strapiConsts.ts';
 import {StrapiQueries} from "./strapiQueries.ts";
-import {ExtractContenBlock} from './strapiDataExtractor.ts'
+import {ExtractContenBlock, ExtractContentBlockAccordion} from './strapiDataExtractor.ts'
 import {StrapiConsts} from "./strapiConsts.ts";
 
 export const fetchData = async (endpointType: EndpointTypes) => {
@@ -12,20 +12,32 @@ export const fetchData = async (endpointType: EndpointTypes) => {
 
     switch (endpointType) {
         case EndpointTypes.RomaniLanguageGerman:
-            url = url.concat('/', StrapiQueries.romaLanguageQueryGerman);
+            url = url.concat('/', StrapiQueries.LanguageQueryGerman);
             extractor = ExtractContenBlock;
             break;
         case EndpointTypes.RomaniLanguageEnglish:
-            url = url.concat('/', StrapiQueries.romaLanguageQueryEnglish);
+            url = url.concat('/', StrapiQueries.LanguageQueryEnglish);
             extractor = ExtractContenBlock;
             break;
         case EndpointTypes.RomaniAustriaGerman:
-            url = url.concat('/', StrapiQueries.romaAustriaQueryGerman);
+            url = url.concat('/', StrapiQueries.AustriaQueryGerman);
             extractor = ExtractContenBlock;
             break;
         case EndpointTypes.RomaniHistoryGerman:
-            url = url.concat('/', StrapiQueries.romaHistoryQueryGerman);
-            extractor = ExtractContenBlock;
+            url = url.concat('/', StrapiQueries.HistoryQueryGerman);
+            extractor = ExtractContentBlockAccordion;
+            break;
+        case EndpointTypes.RomaniHistoryEnglish:
+            url = url.concat('/', StrapiQueries.HistoryQueryEnglish);
+            extractor = ExtractContentBlockAccordion;
+            break;
+        case EndpointTypes.RomaniCultureGerman:
+            url = url.concat('/', StrapiQueries.CultureQueryGerman);
+            extractor = ExtractContentBlockAccordion;
+            break;
+        case EndpointTypes.RomanicultureEnglish:
+            url = url.concat('/', StrapiQueries.CultureQueryEnglish);
+            extractor = ExtractContentBlockAccordion;
             break;
         default:
             console.warn("Invalid EndpointType");
