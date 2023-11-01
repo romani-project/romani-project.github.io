@@ -1,12 +1,11 @@
 import {StrapiConsts} from "./strapiConsts.ts";
-import {IsEmpty} from "../utils/isEmpty.ts";
 
 export const ExtractContenBlock = (item) => {
     if (!item.attributes) {
         throw new Error('Invalid data structure');
     }
 
-    const { TextTitle, TextDescription, TextDescriptipn, TextPDF } = item.attributes;
+    const {TextTitle, TextDescription, TextDescriptipn, TextPDF} = item.attributes;
 
     const correctedTextDescription = TextDescription || TextDescriptipn;
 
@@ -26,13 +25,15 @@ export const ExtractPublicationsBook = (item) => {
         throw new Error('Invalid data structure');
     }
 
-    let x = item.attributes.Publications.map(item =>{
-        const Author = item.Author;
+    let x = item.attributes.Publications.map(item => {
+        const Author = item.Author || item.Authors;  // Fallback to item.Authors if item.Author is falsy
         const Title = item.Title;
         const Year = item.Year;
         const Place = item.Place;
         const Publisher = item.Publisher;
         const URL = item.URL;
+        const AnthologyJournal = item.AnthologyJournal;
+        const Pages = item.Pages;
 
         let pdfLinks = [];
         if (item.PDF && item.PDF.data) {
@@ -50,6 +51,8 @@ export const ExtractPublicationsBook = (item) => {
             Place,
             Publisher,
             URL,
+            Pages,
+            AnthologyJournal,
             PdfLinks: pdfLinks
         };
     })
@@ -65,7 +68,7 @@ export const ExtractContentBlockAccordion = (item) => {
     }
 
     // Extracting Title and Description
-    const { TextTitle, TextDescription } = item.attributes;
+    const {TextTitle, TextDescription} = item.attributes;
 
     // Initialize an empty array for all PDFs
     let allPdfs = [];

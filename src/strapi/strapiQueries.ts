@@ -9,5 +9,5 @@ export const StrapiQueries = {
     AustriaQueryEnglish: 'archive-roma-ni-ats?populate=*',
     CultureQueryEnglish: 'archive-5-culture-engs?populate=*',
     CultureQueryGerman: 'DOES NOT EXIST',
-    PublicationsQuery: 'archiv-6-publications-denglus?populate[0]=Publications.Book&populate[1]=Publications.Authors&populate[2]=Publications.Year&populate[3]=Publications.Title&populate[4]=Publications.PDF&populate[5]=Publications.URL'
+    PublicationsQuery: 'archiv-6-publications-denglus?populate[0]=Publications.Book&populate[1]=Publications.Authors&populate[2]=Publication.Author&populate[3]=Publications.Pages&populate[4]=Publications.AnthologyJournal&populate[5]=Publications.Year&populate[6]=Publications.Title&populate[7]=Publications.PDF&populate[8]=Publications.URL'
 };
