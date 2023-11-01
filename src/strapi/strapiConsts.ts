@@ -12,4 +12,5 @@ export enum EndpointTypes {
     RomaniHistoryEnglish,
     RomaniCultureGerman,
     RomanicultureEnglish,
+    RomaniPublications,
 }

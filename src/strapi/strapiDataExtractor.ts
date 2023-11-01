@@ -21,6 +21,43 @@ export const ExtractContenBlock = (item) => {
     };
 }
 
+export const ExtractPublicationsBook = (item) => {
+    if (!item.attributes) {
+        throw new Error('Invalid data structure');
+    }
+
+    let x = item.attributes.Publications.map(item =>{
+        const Author = item.Author;
+        const Title = item.Title;
+        const Year = item.Year;
+        const Place = item.Place;
+        const Publisher = item.Publisher;
+        const URL = item.URL;
+
+        let pdfLinks = [];
+        if (item.PDF && item.PDF.data) {
+            pdfLinks = item.PDF.data.map(pdfItem => {
+                if (pdfItem.attributes && pdfItem.attributes.url) {
+                    return `${StrapiConsts.Url}${pdfItem.attributes.url}`; // Adding base URL to each PDF URL
+                }
+                return null;
+            }).filter(url => url != null);
+        }
+        return {
+            Author,
+            Title,
+            Year,
+            Place,
+            Publisher,
+            URL,
+            PdfLinks: pdfLinks
+        };
+    })
+
+    console.log(x);
+    return x;
+};
+
 
 export const ExtractContentBlockAccordion = (item) => {
     if (!item.attributes) {

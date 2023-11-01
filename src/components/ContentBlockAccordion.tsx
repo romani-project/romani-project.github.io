@@ -11,8 +11,9 @@ import {
     AccordionIcon, List, ListItem, Link,
 } from '@chakra-ui/react';
 import {DownloadIcon} from "@chakra-ui/icons";
+import {IContentBlockAccordionBlocks} from "../interfaces/IContentBlockAccordion.ts";
 
-export const ContentBlockAccordion = (props: ContentBlockAccordionBlocks) => {
+export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
     const [isMobile] = useMediaQuery('(max-width: 750px)');
 
     const renderPdfList = () => {
@@ -22,7 +23,7 @@ export const ContentBlockAccordion = (props: ContentBlockAccordionBlocks) => {
 
         return (
             <List borderTop="1px solid #E2E8F0" padding="0">
-                {Object.entries(props.PdfData).map(([key, {name, link}], index, array) => (
+                {Object.entries(props.PdfData).map(([key, {name, link}]) => (
                     <>
                         <ListItem key={key} borderTop="1px solid #E2E8F0" margin="0">
                             <Link href={link} isExternal>
