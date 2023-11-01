@@ -8,11 +8,13 @@ import {
     Flex,
     Link,
     Spacer,
-    Text
+    Text, useMediaQuery
 } from "@chakra-ui/react";
 import {IPublicationsProps} from "../interfaces/IPublicationBook.ts";
 
 export const Publications = ({books, title}: IPublicationsProps) => {
+    const [isMobile] = useMediaQuery('(max-width: 750px)');
+
     console.log(books)
     return (<Accordion allowToggle width="100%">
         <AccordionItem>
@@ -30,8 +32,8 @@ export const Publications = ({books, title}: IPublicationsProps) => {
 
                 <AccordionPanel pb={4} marginLeft={30} marginRight={30}>
                     <Flex
-                        direction="row"
-                        alignItems="center"
+                        direction={isMobile ? "column" : "row"}
+                        alignItems="left"
                         borderTop="1px solid #E2E8F0"
                     >
                         <Box flex={1} maxWidth="650px">
@@ -49,19 +51,29 @@ export const Publications = ({books, title}: IPublicationsProps) => {
                                 {item.Title}
                             </Link>) : (<Text>{item.Title}</Text>)}
                         </Box>
-
-
                         <Spacer/>
                         <Box flex={1}>
-                            <Text>{item.Year}</Text>
-                            <Text>
-                                {item.Place}
-                                {item.Publisher && `: ${item.Publisher}`}
-                            </Text>
-                            <Text>{item.AnthologyJournal}
-                                {item.Pages && ` (${item.Pages})`}</Text>
-                        </Box>
+                            {isMobile ? (
+                                <Text>
+                                    {item.Year}
+                                    {item.Place && ` - ${item.Place}`}
+                                    {item.Publisher && `: ${item.Publisher}`}
+                                    {item.AnthologyJournal && ` - ${item.AnthologyJournal}`}
+                                    {item.Pages && ` (${item.Pages})`}
+                                </Text>
+                            ) : (
+                                <>
+                                    <Text>{item.Year}</Text>
+                                    <Text>
+                                        {item.Place}
+                                        {item.Publisher && ` ${item.Publisher}`}
+                                        {item.AnthologyJournal}
+                                        {item.Pages && ` (${item.Pages})`}
+                                    </Text>
 
+                                </>
+                            )}
+                        </Box>
                     </Flex>
                 </AccordionPanel>
 
