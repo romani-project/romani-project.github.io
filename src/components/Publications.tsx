@@ -1,35 +1,13 @@
-import {
-    Accordion,
-    AccordionButton,
-    AccordionIcon,
-    AccordionItem,
-    AccordionPanel,
-    Box,
-    Flex,
-    Link,
-    Spacer,
-    Text, useMediaQuery
-} from "@chakra-ui/react";
+import {Accordion, AccordionPanel, Box, Flex, Link, Spacer, Text, useMediaQuery} from "@chakra-ui/react";
 import {IPublicationsProps} from "../interfaces/IPublicationBook.ts";
+import {CustomAccordion} from "./CustomAccordion.tsx";
 
 export const Publications = ({books, title}: IPublicationsProps) => {
     const [isMobile] = useMediaQuery('(max-width: 750px)');
 
-    console.log(books)
-    return (<Accordion allowToggle width="100%">
-        <AccordionItem>
-            <Flex direction="row" borderTop="2px solid black">
-                <Box flex="1" marginLeft={30}>
-                    <h1>{title}</h1>
-                </Box>
-
-                <AccordionButton maxWidth="60px" minWidth="60px" border="0" background="white">
-                    <AccordionIcon fontSize="60px"/>
-                </AccordionButton>
-
-            </Flex>
+    return (
+        <CustomAccordion title={title}>
             {books.map((item) => (
-
                 <AccordionPanel pb={4} marginLeft={30} marginRight={30}>
                     <Flex
                         direction={isMobile ? "column" : "row"}
@@ -76,9 +54,7 @@ export const Publications = ({books, title}: IPublicationsProps) => {
                         </Box>
                     </Flex>
                 </AccordionPanel>
-
             ))}
-
-        </AccordionItem>
-    </Accordion>);
+        </CustomAccordion>
+    );
 };

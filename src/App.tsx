@@ -12,6 +12,7 @@ import {MobileHeader} from "./components/MobileHeader";
 import {HistoryPage} from "./pages/HistoryPage.tsx";
 import {CulturePage} from "./pages/CulturePage.tsx";
 import {PublicationsPage} from "./pages/PublicationsPage.tsx";
+import {DialectsPage} from "./pages/DialectsPage.tsx";
 
 function App() {
     const isMobileDevice = useMediaQuery({query: '(max-width: 768px)'});
@@ -39,6 +40,7 @@ function App() {
                             <Route path="history" element={<HistoryPage/>}/>
                             <Route path="culture" element={<CulturePage/>}/>
                             <Route path="publications" element={<PublicationsPage/>}/>
+                            <Route path="dialects" element={<DialectsPage/>}/>
                         </Routes>
                         <Footer/>
                     </Flex>

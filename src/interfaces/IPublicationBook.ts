@@ -14,7 +14,3 @@ export interface IPublicationsProps {
     books: IPublicationBook[];
     title: string;
 }
-
-export interface IPublicationPaper {
-    // TODO>
-}

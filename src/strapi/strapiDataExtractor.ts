@@ -1,4 +1,6 @@
 import {StrapiConsts} from "./strapiConsts.ts";
+import {IDialect, IDialectText, ILexic, IMaterial} from "../interfaces/IDialect.ts";
+import {IPdfData} from "../interfaces/IPdfData.ts";
 
 export const ExtractContenBlock = (item) => {
     if (!item.attributes) {
@@ -20,12 +22,66 @@ export const ExtractContenBlock = (item) => {
     };
 }
 
+export const ExtractDialects = (item) => {
+    if (!item.attributes) {
+        throw new Error('Invalid data structure');
+    }
+
+    const {
+        AT, ATSize,
+        Denomination,
+        Dialect,
+        Distribution,
+        Group,
+        Lexic,
+        LexicURL,
+        Material,
+        Text,
+        Texts
+    } = item.attributes;
+
+    const lexic: ILexic = {
+        description: Lexic,
+        lexikUrl: LexicURL,
+    };
+
+    const text: IDialectText[] = Text.map(textItem => ({
+        title: textItem.Title,
+        titleInfo: textItem.TitleInfo,
+        audioLink: `${StrapiConsts.Url}${textItem.Files.data[0].attributes.url}`,
+        transcriptionLink: `${StrapiConsts.Url}${textItem.Files.data[1].attributes.url}`,
+        transcriptTranslationLink: `${StrapiConsts.Url}${textItem.Files.data[2].attributes.url}`
+    }));
+
+    const materials: IMaterial[] = Material.map(materialItem => ({
+        pdfName: materialItem.Title,
+        pdfLink: `${StrapiConsts.Url}${materialItem.Files.data[0].attributes.url}`
+    }));
+
+
+    const result: IDialect = {
+        AT: AT,
+        ATSize: ATSize,
+        dialect: Dialect,
+        denomination: Denomination,
+        group: Group,
+        distribution: Distribution,
+        lexic: lexic,
+        text: text,
+        materials: materials
+    };
+
+    console.log(result)
+    return result;
+}
+
+// TODO: Interface and type definitions do not rly match...
 export const ExtractPublicationsBook = (item) => {
     if (!item.attributes) {
         throw new Error('Invalid data structure');
     }
 
-    let x = item.attributes.Publications.map(item => {
+    return item.attributes.Publications.map(item => {
         const Author = item.Author || item.Authors;  // Fallback to item.Authors if item.Author is falsy
         const Title = item.Title;
         const Year = item.Year;
@@ -56,9 +112,6 @@ export const ExtractPublicationsBook = (item) => {
             PdfLinks: pdfLinks
         };
     })
-
-    console.log(x);
-    return x;
 };
 
 

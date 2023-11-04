@@ -13,11 +13,6 @@ export const PublicationsPage = () => {
     if (error) {
         return <Text>Error fetching data: {error.message}</Text>;
     }
-
-    if (data) {
-        console.log('asdasd')
-        console.log(data);
-    }
     return (
         <Box>
             <Text fontSize="60px" paddingLeft="40px"> Publications </Text>

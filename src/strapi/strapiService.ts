@@ -1,7 +1,12 @@
 import {getRequest} from "../utils/getRequest.ts";
 import {EndpointTypes, StrapiConsts} from './strapiConsts.ts';
 import {StrapiQueries} from "./strapiQueries.ts";
-import {ExtractContenBlock, ExtractContentBlockAccordion, ExtractPublicationsBook} from './strapiDataExtractor.ts'
+import {
+    ExtractContenBlock,
+    ExtractContentBlockAccordion,
+    ExtractDialects,
+    ExtractPublicationsBook
+} from './strapiDataExtractor.ts'
 
 export const fetchData = async (endpointType: EndpointTypes) => {
     let url = StrapiConsts.Url;
@@ -41,6 +46,14 @@ export const fetchData = async (endpointType: EndpointTypes) => {
         case EndpointTypes.RomaniPublications:
             url = url.concat('/', StrapiQueries.PublicationsQuery);
             extractor = ExtractPublicationsBook;
+            break;
+        case EndpointTypes.RomaniDialectsGerman:
+            url = url.concat('/', StrapiQueries.DialectsQueryGerman);
+            extractor = ExtractDialects;
+            break;
+        case EndpointTypes.RomaniDialetcsEnglish:
+            url = url.concat('/', StrapiQueries.DialectsQueryEnglish);
+            extractor = ExtractDialects;
             break;
         default:
             console.error("[ERROR] Invalid EndpointType");
