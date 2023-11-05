@@ -1,5 +1,5 @@
 import { Box, Image } from '@chakra-ui/react';
-import imageSrc from '../assets/entry_02.jpg'; // Replace with your actual image path
+import imageSrc from '../assets/entry_03.jpg'; // Replace with your actual image path
 
 export const EntryImageDisplay = () => {
     return (
