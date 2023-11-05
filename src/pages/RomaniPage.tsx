@@ -1,10 +1,11 @@
-import {Box, Text} from '@chakra-ui/react';
+import {Box, Text, useMediaQuery} from '@chakra-ui/react';
 import {ContentBlock} from "../components/ContentBlock.tsx";
 import {useTranslation} from "react-i18next";
 import {useStrapiDataWithQuery} from "../strapi/useStrapiData.ts";
 import {ExtractContenBlock} from "../strapi/strapiDataExtractor.ts";
 
 export const RomaniPage = () => {
+    const [isMobile] = useMediaQuery("(max-width: 750px)");
     const {t} = useTranslation();
     const {data, isLoading, error} = useStrapiDataWithQuery(t('languageQuery'), ExtractContenBlock)
     if (isLoading) {
@@ -17,8 +18,19 @@ export const RomaniPage = () => {
 
     return (
         <Box>
-            <Text fontSize="60px" paddingLeft="40px"> Romani Sprache </Text>
-            <Text fontSize="16px" paddingLeft="40px" maxWidth="900" paddingRight="40px" paddingBottom="60px">
+            <Text
+                fontSize="60px"
+                paddingLeft="40px"
+                marginY={isMobile ? "15px" : "40px"}
+            >
+                {t("languageTitle")}
+            </Text>
+            <Text
+                fontSize="16px"
+                paddingLeft="40px"
+                maxWidth="900"
+                paddingRight="40px"
+                paddingBottom="60px">
                 {t("languageText")}
             </Text>
 

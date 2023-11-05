@@ -1,5 +1,5 @@
-import {Flex, Text, Box, Link, useMediaQuery} from '@chakra-ui/react';
-import {DownloadIcon} from '@chakra-ui/icons';
+import {Box, Flex, Image, Link, Text, useMediaQuery} from '@chakra-ui/react';
+import pdfLinkIcon from '../assets/RP_Icon_PDF-Blau.svg';
 
 export const ContentBlock = ({headerContent: title, textContent: info, downloadLink: pdfLink}) => {
 
@@ -10,9 +10,10 @@ export const ContentBlock = ({headerContent: title, textContent: info, downloadL
             direction={isMobile ? "column" : "row"}
             alignItems={isMobile ? 'left' : "center"}
             justifyContent='space-between'
-            paddingLeft="40px"
-            paddingRight="40px"
+            paddingLeft={isMobile ? "25px" : "40px"}
+            paddingRight={isMobile ? "15px" : "80px"}
             borderTop='solid black 2px'
+            paddingBottom={13}
             wrap="wrap"
         >
             <Box
@@ -21,8 +22,8 @@ export const ContentBlock = ({headerContent: title, textContent: info, downloadL
             >
                 <Text
                     marginY={0}
-                    marginTop="25px"
-                    marginBottom="25px"
+                    marginTop={isMobile ? "5px" : "30px"}
+                    marginBottom={isMobile ? "5px" : "30px"}
                     fontSize={isMobile ? "35px" : "45px"}
                 >
                     {title}
@@ -36,34 +37,39 @@ export const ContentBlock = ({headerContent: title, textContent: info, downloadL
                 >
                     <Box flex="1">
                         <Text
-                            fontSize="16px"
+                            marginY={0}
                             maxWidth="350px"
                         >
                             {info}
                         </Text>
                     </Box>
-                    <Box>
-                        <Link href={pdfLink} isExternal>
-                            <DownloadIcon boxSize={24}/>
-                        </Link>
-                    </Box>
+                    <Link href={pdfLink} isExternal>
+                        <Image
+                            src={pdfLinkIcon}
+                            alt="Icon"
+                            width={50}
+                            height={50}
+                        />
+                    </Link>
                 </Flex>
             )}
             {!isMobile && (
                 <>
                     <Box flex="1" minWidth="200px">
                         <Text
-                            fontSize="16px"
+                            marginY={0}
                             maxWidth="450px"
                         >
                             {info}
                         </Text>
                     </Box>
-                    <Box>
-                        <Link href={pdfLink} isExternal>
-                            <DownloadIcon boxSize={24}/>
-                        </Link>
-                    </Box>
+                    <Link href={pdfLink} isExternal>
+                        <Image
+                            src={pdfLinkIcon}
+                            alt="Icon"
+                            width={60}
+                            height={60}
+                        /> </Link>
                 </>
             )}
         </Flex>

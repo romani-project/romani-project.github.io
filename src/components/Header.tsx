@@ -12,7 +12,7 @@ export const Header = () => {
             justifyContent="space-between"
             alignItems="center"
             padding="0 20px"
-            height="60px" // Adjusted height to give more space for the logo
+            height="40px"
         >
             <Image
                 src={Logo}

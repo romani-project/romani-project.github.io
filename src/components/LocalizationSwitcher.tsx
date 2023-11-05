@@ -16,20 +16,20 @@ const LanguageToggle = () => {
         <Circle
             size="75px"
             bg="white"
-            border="2px solid"
+            border="2px solid var(--romani-blue)"
             onClick={toggleLanguage}
             position={"absolute"}
             right={1}
             bottom={250}
             zIndex={1}
         >
-            <Text color={activeLanguage === 'de' ? 'black' : 'gray'}>
+            <Text color={activeLanguage === 'de' ? 'var(--romani-blue)' : 'var(--romani-grey)'}>
                 DE
             </Text>
-            <Text as="span" mx={2} color="gray">
+            <Text as="span" mx={2} color="var(--romani-grey)">
                 /
             </Text>
-            <Text fontSize="sm" color={activeLanguage === 'en' ? 'black' : 'gray'}>
+            <Text color={activeLanguage === 'en' ? 'var(--romani-blue)' : 'var(--romani-grey)'}>
                 EN
             </Text>
         </Circle>
