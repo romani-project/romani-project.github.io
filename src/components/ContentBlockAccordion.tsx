@@ -42,11 +42,16 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
 
     const renderDesktopLayout = () => {
         return (
-            <Flex
+            // Wrap the entire header in the AccordionButton
+            <AccordionButton
+                as={Flex}
                 direction="row"
                 alignItems="center"
                 justifyContent="space-between"
                 borderTop="2px solid black"
+                width="100%"
+                _hover={{ cursor: "pointer" }} // Change the cursor on hover
+                padding="0" // Reset padding to avoid issues with click area
             >
                 <Box flex="1">
                     <Text fontSize="45px" marginLeft="30px">
@@ -54,26 +59,25 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                     </Text>
                 </Box>
                 <Box flex="1" minWidth="200px">
-                    <Text
-                        fontSize="16px"
-                        maxWidth="450px"
-                    >
+                    <Text fontSize="16px" maxWidth="450px">
                         {props.Info}
                     </Text>
                 </Box>
-                <AccordionButton maxWidth="60px" minWidth="60px" border="0" background="white">
-                    <AccordionIcon fontSize="60px"/>
-                </AccordionButton>
-            </Flex>
+                <AccordionIcon fontSize="60px" alignSelf="center"/>
+            </AccordionButton>
         );
     };
 
     const renderMobileLayout = () => {
         return (
-            <Flex
+            // Wrap the entire header in the AccordionButton
+            <AccordionButton
+                as={Flex}
                 direction="column"
                 borderTop="2px solid black"
                 width="100%"
+                _hover={{ cursor: "pointer" }} // Change the cursor on hover
+                padding="0" // Reset padding to avoid issues with click area
             >
                 <Flex
                     direction="row"
@@ -84,16 +88,15 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                     <Text fontSize="35px" marginLeft="30px">
                         {props.Title}
                     </Text>
-                    <AccordionButton maxWidth="60px" minWidth="60px" border="0" background="white">
-                        <AccordionIcon fontSize="60px"/>
-                    </AccordionButton>
+                    <AccordionIcon fontSize="60px"/>
                 </Flex>
                 <Box my={2} maxWidth="350px" marginLeft="30px" width="100%">
                     <Text fontSize="16px">{props.Info}</Text>
                 </Box>
-            </Flex>
+            </AccordionButton>
         );
     };
+
 
     return (
         <Accordion allowToggle width="100%">

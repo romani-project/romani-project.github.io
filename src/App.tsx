@@ -13,12 +13,14 @@ import {HistoryPage} from "./pages/HistoryPage.tsx";
 import {CulturePage} from "./pages/CulturePage.tsx";
 import {PublicationsPage} from "./pages/PublicationsPage.tsx";
 import {DialectsPage} from "./pages/DialectsPage.tsx";
+import LanguageToggle from "./components/LocalizationSwitcher.tsx";
 
 function App() {
     const isMobileDevice = useMediaQuery({query: '(max-width: 768px)'});
 
     return (
         <Container maxW="container.xl" p={0} h="100vh" display="flex" flexDirection="column">
+            <LanguageToggle/>
             <Router>
                 {isMobileDevice ? <MobileHeader/> : <Header/>}
                 <Flex overflow="hidden">

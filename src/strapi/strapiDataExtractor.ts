@@ -22,61 +22,120 @@ export const ExtractContenBlock = (item) => {
     };
 }
 
+
+//TODO: Refactor super ugly localization workaround......
 export const ExtractDialects = (item) => {
     if (!item.attributes) {
         throw new Error('Invalid data structure');
     }
 
-    const {
-        AT,
-        ATSize,
-        Denomination,
-        Dialect,
-        Distribution,
-        Group,
-        Lexic,
-        LexicURL,
-        Material,
-        Text,
-        Learning,
-        Texts
-    } = item.attributes;
+    if (item.attributes.Dialekt === undefined) {
+        const {
+            AT,
+            ATSize,
+            Denomination,
+            Dialect,
+            Distribution,
+            Group,
+            Lexic,
+            LexicURL,
+            Material,
+            Text,
+            Learning,
+            Texts
+        } = item.attributes;
 
-    const lexic: ILexic = {
-        description: Lexic,
-        lexikUrl: LexicURL,
-    };
+        const lexic: ILexic = {
+            description: Lexic,
+            lexikUrl: LexicURL,
+        };
 
-    const text: IDialectText[] = Text.map(textItem => ({
-        title: textItem.Title,
-        titleInfo: textItem.TitleInfo,
-        audioLink: `${StrapiConsts.Url}${textItem.Files.data[0].attributes.url}`,
-        transcriptionLink: `${StrapiConsts.Url}${textItem.Files.data[1].attributes.url}`,
-        transcriptTranslationLink: `${StrapiConsts.Url}${textItem.Files.data[2].attributes.url}`
-    }));
+        const text: IDialectText[] = Text.map(textItem => ({
+            title: textItem.Title,
+            titleInfo: textItem.TitleInfo,
+            audioLink: `${StrapiConsts.Url}${textItem.Files.data[0].attributes.url}`,
+            transcriptionLink: `${StrapiConsts.Url}${textItem.Files.data[1].attributes.url}`,
+            transcriptTranslationLink: `${StrapiConsts.Url}${textItem.Files.data[2].attributes.url}`
+        }));
 
-    const materials: IMaterial[] = Material.map(materialItem => ({
-        pdfName: materialItem.Title,
-        pdfLink: `${StrapiConsts.Url}${materialItem.Files.data[0].attributes.url}`
-    }));
+        const materials: IMaterial[] = Material.map(materialItem => ({
+            pdfName: materialItem.Title,
+            pdfLink: `${StrapiConsts.Url}${materialItem.Files.data[0].attributes.url}`
+        }));
 
 
-    const result: IDialect = {
-        AT: AT,
-        ATSize: ATSize,
-        dialect: Dialect,
-        denomination: Denomination,
-        group: Group,
-        distribution: Distribution,
-        lexic: lexic,
-        text: text,
-        learning: Learning,
-        texts: Texts,
-        materials: materials
-    };
+        const result: IDialect = {
+            AT: AT,
+            ATSize: ATSize,
+            dialect: Dialect,
+            denomination: Denomination,
+            group: Group,
+            distribution: Distribution,
+            lexic: lexic,
+            text: text,
+            learning: Learning,
+            texts: Texts,
+            materials: materials
+        };
 
-    console.log(result)
-    return result;
+        console.log(result)
+        return result;
+
+    } else {
+        const {
+            AT,
+            ATAnzahl,
+            Bezeichnung,
+            Dialekt,
+            Verbreitung,
+            Gruppe,
+            Lexik,
+            LexikURL,
+            Material,
+            Text,
+            Lernen,
+            Texte
+        } = item.attributes;
+
+        const lexic: ILexic = {
+            description: Lexik,
+            lexikUrl: LexikURL,
+        };
+
+        console.log(Text)
+        const text: IDialectText[] = Text.map(textItem => ({
+            title: textItem.Title,
+            titleInfo: textItem.TitleInfo,
+            audioLink: `${StrapiConsts.Url}${textItem.Files.data[0]?.attributes.url}`,
+            transcriptionLink: `${StrapiConsts.Url}${textItem.Files.data[1]?.attributes.url}`,
+            transcriptTranslationLink: `${StrapiConsts.Url}${textItem.Files.data[2]?.attributes.url}`
+        }));
+
+        const materials: IMaterial[] = Material.map(materialItem => ({
+            pdfName: materialItem.Title,
+            pdfLink: `${StrapiConsts.Url}${materialItem.Files.data[0].attributes.url}`
+        }));
+
+
+        const result: IDialect = {
+            AT: AT,
+            ATSize: ATAnzahl,
+            dialect: Dialekt,
+            denomination: Bezeichnung,
+            group: Gruppe,
+            distribution: Verbreitung,
+            lexic: lexic,
+            text: text,
+            learning: Lernen,
+            texts: Texte,
+            materials: materials
+        };
+
+        console.log(result)
+        return result;
+    }
+
+
 }
 
 // TODO: Interface and type definitions do not rly match...

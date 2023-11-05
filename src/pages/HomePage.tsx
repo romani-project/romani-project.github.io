@@ -1,11 +1,11 @@
-import {EntryPageImageDisplay} from "../components/EntryPageImageDisplay.tsx";
-import {EntryPageTextDisplay} from "../components/EntryPageTextDisplay.tsx";
+import {EntryImageDisplay} from "../components/EntryImageDisplay.tsx";
+import {EntryTextDisplay} from "../components/EntryTextDisplay.tsx";
 
 export const HomePage = () => {
     return (
         <>
-            <EntryPageImageDisplay></EntryPageImageDisplay>
-            <EntryPageTextDisplay></EntryPageTextDisplay>
+            <EntryImageDisplay></EntryImageDisplay>
+            <EntryTextDisplay></EntryTextDisplay>
         </>
     );
 };

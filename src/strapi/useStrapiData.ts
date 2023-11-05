@@ -1,8 +1,11 @@
 import {useState, useEffect} from 'react';
-import {fetchData} from './strapiService.ts';
-import {EndpointTypes} from './strapiConsts.ts';
+import { StrapiConsts} from './strapiConsts.ts';
+import {getRequest} from "../utils/getRequest.ts";
 
-const useStrapiData = (endpointType: EndpointTypes) => {
+type ExtractorFunction = (item: any) => any;
+type Query = string;
+export const useStrapiDataWithQuery = (query: Query, extractor: ExtractorFunction) => {
+
     const [data, setData] = useState<null | any[]>(null);
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [error, setError] = useState<null | Error>(null);
@@ -11,8 +14,10 @@ const useStrapiData = (endpointType: EndpointTypes) => {
         const getData = async () => {
             setIsLoading(true);
             try {
-                const response = await fetchData(endpointType);
-                setData(response);
+                const url = `${StrapiConsts.Url}/${StrapiConsts.Api}/${query}`;
+                const response = await getRequest(url);
+                const extractedData = response.data.map(extractor);
+                setData(extractedData);
             } catch (error) {
                 setError(error);
             } finally {
@@ -21,9 +26,8 @@ const useStrapiData = (endpointType: EndpointTypes) => {
         };
 
         getData();
-    }, [endpointType]);
+    }, [query, extractor]);
 
-    return {data, isLoading, error};
+    return { data, isLoading, error };
 };
 
-export default useStrapiData;

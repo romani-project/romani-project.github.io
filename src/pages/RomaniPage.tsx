@@ -1,11 +1,12 @@
 import {Box, Text} from '@chakra-ui/react';
 import {ContentBlock} from "../components/ContentBlock.tsx";
-import useStrapiData from '../strapi/useStrapiData.ts';
-import {EndpointTypes} from "../strapi/strapiConsts.ts";
+import {useTranslation} from "react-i18next";
+import {useStrapiDataWithQuery} from "../strapi/useStrapiData.ts";
+import {ExtractContenBlock} from "../strapi/strapiDataExtractor.ts";
 
 export const RomaniPage = () => {
-    const {data, isLoading, error} = useStrapiData(EndpointTypes.RomaniLanguageGerman);
-
+    const {t} = useTranslation();
+    const {data, isLoading, error} = useStrapiDataWithQuery(t('languageQuery'), ExtractContenBlock)
     if (isLoading) {
         return <Text>Loading data...</Text>;
     }
@@ -17,15 +18,8 @@ export const RomaniPage = () => {
     return (
         <Box>
             <Text fontSize="60px" paddingLeft="40px"> Romani Sprache </Text>
-            <Text fontSize="16px" paddingLeft="40px" maxWidth="900" paddingRight="40px" paddingBottom="60px"
-            >
-                Roma, Sinti, Kale und viele andere europäische Bevölkerungsgruppen, die unter dem meist abwertenden
-                Begriff "Zigeuner" zusammengefasst werden, bezeichnen ihre Sprache als Romani čhib, wofür im Deutschen
-                meist die Bezeichnung Romanes verwendet wird. Linguistisch-genetisch handelt es sich dabei um eine
-                neu-indoarische Sprache des indo-iranischen Zweig der indo-europäischen Sprachen. Als indoarische
-                Diaspora-Sprache, die nur außerhalb des indischen Subkontinents vorkommt, ist Romani seit dem
-                Mittelalter in Europa präsent und ist heute fester Bestandteil der europäischen Sprachenvielfalt. Die im
-                Folgenden aufgelisteten sieben Factsheets skizzieren das Romanes in seiner Gesamtheit.
+            <Text fontSize="16px" paddingLeft="40px" maxWidth="900" paddingRight="40px" paddingBottom="60px">
+                {t("languageText")}
             </Text>
 
             {data && data.map((item, index) => (

@@ -1,11 +1,13 @@
 import {Box, Text} from '@chakra-ui/react';
 import {ContentBlock} from "../components/ContentBlock.tsx";
-import useStrapiData from '../strapi/useStrapiData.ts';
-import {EndpointTypes} from "../strapi/strapiConsts.ts";
+import {useStrapiDataWithQuery} from '../strapi/useStrapiData.ts';
+import {useTranslation} from "react-i18next";
+import {ExtractContenBlock} from "../strapi/strapiDataExtractor.ts";
 
 
 export const AustriaPage = () => {
-    const {data, isLoading, error} = useStrapiData(EndpointTypes.RomaniAustriaGerman);
+    const {t} = useTranslation();
+    const {data, isLoading, error} = useStrapiDataWithQuery(t('austriaQuery'), ExtractContenBlock)
 
     if (isLoading) {
         return <Text>Loading data...</Text>;
