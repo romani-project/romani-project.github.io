@@ -1,10 +1,12 @@
 import {Box, Link, Image, Text, HStack} from '@chakra-ui/react';
 import {Link as RouterLink} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
-import icon from '../assets/react.svg';
+import bka_en from '../assets/BKA_Logo_eng.svg';
+import bka_de from '../assets/BKA_Logo_deu.svg';
 
 export function Footer() {
-    const {t} = useTranslation();
+    const {t, i18n} = useTranslation();
+    const bkaIcon = i18n.language.startsWith('de') ? bka_de : bka_en;
 
     return (
         <Box
@@ -25,11 +27,11 @@ export function Footer() {
                 </Link>
                 <Link as={RouterLink} to="/xx" display="flex" alignItems="center">
                     <Image
-                        src={icon}
+                        src={bkaIcon}
                         alt="Icon"
-                        boxSize="20px"
+                        width={200}
+                        height={50}
                     />
-                    <Text>{t('federalAustria')}</Text>
                 </Link>
                 <Link as={RouterLink} to="/xx">
                     {t('imprint')}
