@@ -28,7 +28,8 @@ export const ExtractDialects = (item) => {
     }
 
     const {
-        AT, ATSize,
+        AT,
+        ATSize,
         Denomination,
         Dialect,
         Distribution,
@@ -37,6 +38,7 @@ export const ExtractDialects = (item) => {
         LexicURL,
         Material,
         Text,
+        Learning,
         Texts
     } = item.attributes;
 
@@ -68,6 +70,8 @@ export const ExtractDialects = (item) => {
         distribution: Distribution,
         lexic: lexic,
         text: text,
+        learning: Learning,
+        texts: Texts,
         materials: materials
     };
 

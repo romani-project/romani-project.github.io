@@ -17,7 +17,6 @@ export interface IMaterial {
 export interface ILexic {
     description: string;
     lexikUrl: string;
-    // GRAMMATIK IN VORBEREITUNG (?)
 }
 
 export interface IDialect {
@@ -28,6 +27,8 @@ export interface IDialect {
     AT: string;
     ATSize: string;
     lexic: ILexic;
+    learning: string;
+    texts: string;
     text: IDialectText[]
     materials: IMaterial[];
 }
