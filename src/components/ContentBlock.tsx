@@ -41,6 +41,7 @@ export const ContentBlock = ({headerContent: title, textContent: info, downloadL
                         <Text
                             marginY={0}
                             maxWidth="350px"
+                            marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
                         >
                             {info}
                         </Text>

@@ -8,29 +8,35 @@ export const Publications = ({books, title}: IPublicationsProps) => {
     return (
         <CustomAccordion title={title}>
             {books.map((item) => (
-                <AccordionPanel pb={4} marginLeft={30} marginRight={30}>
+                <AccordionPanel pb={4}>
                     <Flex
                         direction={isMobile ? "column" : "row"}
                         alignItems="left"
                         borderTop="1px solid #E2E8F0"
+
                     >
-                        <Box flex={1} maxWidth="650px">
+                        <Box flex={1}
+                             maxWidth="650px"
+                             marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
+                        >
                             <Text fontWeight="bold">{item.Author || item.Authors}</Text>
                             {item.PdfLinks && item.PdfLinks.length > 0 ? (<>
-                                <Link href={item.PdfLinks[0]} isExternal color="lightblue">
+                                <Link href={item.PdfLinks[0]} isExternal color="var(--romani-blue)">
                                     {item.Title}
                                 </Link>
                                 {item.PdfLinks.length > 1 && (<Box mt={2}>
-                                    <Link href={item.PdfLinks[1]} isExternal color="lightblue">
+                                    <Link href={item.PdfLinks[1]} isExternal color="var(--romani-blue)">
                                         {`${item.Title}_deu`}
                                     </Link>
                                 </Box>)}
-                            </>) : item.URL ? (<Link href={item.URL} isExternal color="lightblue">
+                            </>) : item.URL ? (<Link href={item.URL} isExternal color="var(--romani-blue)">
                                 {item.Title}
                             </Link>) : (<Text>{item.Title}</Text>)}
                         </Box>
                         <Spacer/>
-                        <Box flex={1}>
+                        <Box
+                            flex={1}
+                            marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}>
                             {isMobile ? (
                                 <Text>
                                     {item.Year}
