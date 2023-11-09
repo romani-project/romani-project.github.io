@@ -11,7 +11,6 @@ export const ContentBlock = ({headerContent: title, textContent: info, downloadL
             direction={isMobile ? "column" : "row"}
             alignItems={isMobile ? 'left' : "center"}
             justifyContent='space-between'
-            marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
             paddingRight={isMobile ? "15px" : "80px"}
             borderTop='solid black 2px'
             paddingBottom={13}
@@ -20,6 +19,8 @@ export const ContentBlock = ({headerContent: title, textContent: info, downloadL
             <Box
                 flex="1"
                 minWidth={isMobile ? "auto" : "200px"}
+                marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
+
             >
                 <Text
                     marginY={0}
