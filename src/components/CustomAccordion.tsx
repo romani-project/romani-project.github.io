@@ -25,7 +25,11 @@ export const CustomAccordion = ({title, children}) => {
                             {title}
                         </Text>
                     </Box>
-                    <AccordionIcon fontSize="60px"/>
+                    <AccordionIcon
+                        fontSize="60px"
+                        marginRight={isMobile ? "15px" : "55px"}
+
+                    />
                 </AccordionButton>
                 {children}
             </AccordionItem>

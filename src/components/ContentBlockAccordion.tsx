@@ -50,8 +50,6 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                 justifyContent="space-between"
                 borderTop="2px solid black"
                 width="100%"
-                _hover={{ cursor: "pointer" }} // Change the cursor on hover
-                padding="0" // Reset padding to avoid issues with click area
             >
                 <Box flex="1">
                     <Text fontSize="45px" marginLeft="30px">
@@ -63,7 +61,10 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                         {props.Info}
                     </Text>
                 </Box>
-                <AccordionIcon fontSize="60px" alignSelf="center"/>
+                <AccordionIcon
+                    fontSize="60px"
+                    marginRight={isMobile ? "15px" : "55px"}
+                />
             </AccordionButton>
         );
     };
