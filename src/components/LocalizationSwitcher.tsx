@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { Circle, Text } from '@chakra-ui/react';
+import {Circle, Text, useMediaQuery} from '@chakra-ui/react';
 import { useTranslation } from 'react-i18next';
 
 const LanguageToggle = () => {
     const { i18n } = useTranslation(); // Corrected this line
     const [activeLanguage, setActiveLanguage] = useState(i18n.language);
+    const [isMobile] = useMediaQuery("(max-width: 750px)");
 
     const toggleLanguage = () => {
         const newLanguage = activeLanguage === 'de' ? 'en' : 'de';
@@ -14,7 +15,7 @@ const LanguageToggle = () => {
 
     return (
         <Circle
-            size="75px"
+            size={isMobile ? "58px" : "80px"}
             bg="white"
             border="2px solid var(--romani-blue)"
             onClick={toggleLanguage}
