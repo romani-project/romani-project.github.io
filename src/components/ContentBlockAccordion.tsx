@@ -34,7 +34,12 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                                 marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
 
                             >
-                                <Text>{name}</Text>
+                                <Text
+                                    color={'var(--romani-blue)'}
+                                    fontSize={18}
+                                >
+                                    {name}
+                                </Text>
                                 <Image
                                     src={pdfLinkIcon}
                                     alt="Icon"
