@@ -56,7 +56,6 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
 
     const renderDesktopLayout = () => {
         return (
-            // Wrap the entire header in the AccordionButton
             <AccordionButton
                 as={Flex}
                 direction="row"
@@ -82,8 +81,8 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                     </Text>
                 </Box>
                 <AccordionIcon
-                    fontSize="60px"
-
+                    fontSize="var(--accordion-icon-size)"
+                    marginRight={isMobile ? "var(--accordion-icon-margin-right-mobile)" : "var(--accordion-icon-margin-right)"}
                 />
             </AccordionButton>
         );

@@ -42,7 +42,7 @@ export function Navbar() {
             <NavItem to="/dialects">{t('dialects')}</NavItem>
             <NavItem to="/history">{t('history')}</NavItem>
             <NavItem to="/culture">{t('culture')}</NavItem>
-            <NavItem to="/publications">{t('publications')}</NavItem>
+            <NavItem to="/publications">{t('publication')}</NavItem>
         </>
     );
 }
