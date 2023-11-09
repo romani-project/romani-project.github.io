@@ -78,7 +78,6 @@ export const ExtractDialects = (item) => {
             materials: materials
         };
 
-        console.log(result)
         return result;
 
     } else {
@@ -102,7 +101,6 @@ export const ExtractDialects = (item) => {
             lexikUrl: LexikURL,
         };
 
-        console.log(Text)
         const text: IDialectText[] = Text.map(textItem => ({
             title: textItem.Title,
             titleInfo: textItem.TitleInfo,
@@ -131,7 +129,6 @@ export const ExtractDialects = (item) => {
             materials: materials
         };
 
-        console.log(result)
         return result;
     }
 
