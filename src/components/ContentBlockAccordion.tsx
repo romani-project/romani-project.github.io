@@ -8,13 +8,13 @@ import {
     AccordionItem,
     AccordionButton,
     AccordionPanel,
-    AccordionIcon, List, ListItem, Link,
+    AccordionIcon, List, ListItem, Link, Image,
 } from '@chakra-ui/react';
-import {DownloadIcon} from "@chakra-ui/icons";
 import {IContentBlockAccordionBlocks} from "../interfaces/IContentBlockAccordion.ts";
+import pdfLinkIcon from "../assets/RP_Icon_PDF-Blau.svg";
 
 export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
-    const [isMobile] = useMediaQuery("(max-width: var(--breakpoint-mobile))");
+    const [isMobile] = useMediaQuery("(max-width: 750px)");
 
     const renderPdfList = () => {
         if (Object.keys(props.PdfData).length === 0) {
@@ -26,12 +26,21 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                 {Object.entries(props.PdfData).map(([key, {name, link}]) => (
                     <>
                         <ListItem key={key} borderTop="1px solid #E2E8F0" margin="0">
-                            <Link href={link} isExternal>
-                                <DownloadIcon boxSize={24} paddingRight="15px" padding="35px"/>
-                            </Link>
-                            <Link href={link} isExternal>
-                                {name}
-                            </Link>
+                            <Link
+                                href={link}
+                                isExternal
+                                display={'flex'}
+                                alignItems={'center'}
+                                marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
+
+                            >
+                                <Text>{name}</Text>
+                                <Image
+                                    src={pdfLinkIcon}
+                                    alt="Icon"
+                                    width={50}
+                                    height={50}
+                                /> </Link>
                         </ListItem>
                     </>
                 ))}
@@ -52,18 +61,24 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                 width="100%"
             >
                 <Box flex="1">
-                    <Text fontSize="45px" marginLeft="30px">
+                    <Text
+                        fontSize={isMobile ? "var(--section-title-size-mobile)" : "var(--section-title-size)"}
+                        marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
+                    >
                         {props.Title}
                     </Text>
                 </Box>
-                <Box flex="1" minWidth="200px">
+                <Box
+                    flex="1"
+                    minWidth="200px"
+                >
                     <Text fontSize="16px" maxWidth="450px">
                         {props.Info}
                     </Text>
                 </Box>
                 <AccordionIcon
                     fontSize="60px"
-                    marginRight={isMobile ? "15px" : "55px"}
+
                 />
             </AccordionButton>
         );
@@ -77,8 +92,6 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                 direction="column"
                 borderTop="2px solid black"
                 width="100%"
-                _hover={{ cursor: "pointer" }} // Change the cursor on hover
-                padding="0" // Reset padding to avoid issues with click area
             >
                 <Flex
                     direction="row"
@@ -86,13 +99,20 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                     alignItems="center"
                     width="100%"
                 >
-                    <Text fontSize="35px" marginLeft="30px">
+                    <Text
+                        fontSize='var(--section-title-size-mobile)'
+                        marginLeft='var(--content-margin-left-mobile)'
+                    >
                         {props.Title}
                     </Text>
                     <AccordionIcon fontSize="60px"/>
                 </Flex>
-                <Box my={2} maxWidth="350px" marginLeft="30px" width="100%">
-                    <Text fontSize="16px">{props.Info}</Text>
+                <Box my={2} >
+                    <Text
+                        marginLeft='var(--content-margin-left-mobile)'
+                        fontSize="16px">
+                        {props.Info}
+                    </Text>
                 </Box>
             </AccordionButton>
         );

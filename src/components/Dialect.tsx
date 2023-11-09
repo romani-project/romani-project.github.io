@@ -102,7 +102,7 @@ export const Dialect = ({dialect}): IDialect => {
                             fontWeight={600}
 
                         >
-                            {t('dialectLearning')}
+                            {t('dialectsLearning')}
                         </Text>
                         <Text>{dialect.learning}</Text>
                         <Flex direction={isMobile ? "column" : "row"} wrap={"wrap"}>

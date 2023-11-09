@@ -1,10 +1,11 @@
-import {Box, Text} from "@chakra-ui/react";
+import {Box, Text, useMediaQuery} from "@chakra-ui/react";
 import {Dialect} from "../components/Dialect.tsx";
 import {useStrapiDataWithQuery} from "../strapi/useStrapiData.ts";
 import {ExtractDialects} from "../strapi/strapiDataExtractor.ts";
 import {useTranslation} from "react-i18next";
 
 export const DialectsPage = () => {
+    const [isMobile] = useMediaQuery("(max-width: 750px)");
     const {t} = useTranslation();
     const {data, isLoading, error} = useStrapiDataWithQuery(t('dialectsQuery'), ExtractDialects)
 
@@ -19,14 +20,14 @@ export const DialectsPage = () => {
     return (
         <Box>
             <Text
-                fontSize='var(--page-title-size)'
-                paddingLeft='var(--page-padding-left)'
+                fontSize="var(--page-title-size)"
+                marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
             >
-                {t('dialectsTitle')}
+                {t('romaniDialect')}
             </Text>
             <Text
                 fontSize='var(--font-size)'
-                paddingLeft='var(--page-padding-left)'
+                marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
                 maxWidth='var(--page-max-width)'
                 paddingRight='var(--page-padding-right)'
                 paddingBottom='var(--page-padding-bottom)'

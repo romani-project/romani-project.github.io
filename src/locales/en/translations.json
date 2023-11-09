@@ -30,9 +30,15 @@
   "dialectAustria": "Austria",
   "dialectSize": "Speakers in AT",
   "dialectTexts": "Text",
-  "dialectLearning": "Learning",
+  "dialectsLearning": "Learning",
   "dialectLexic": "Lexic",
   "dialectsTitle": "Dialects",
-  "romlexDictionary": "Romlex Dictionary"
+  "romlexDictionary": "Romlex Dictionary",
+  "romaniHistory": "Roma History",
+  "romaniAustria": "Romani in Austria",
+  "romaniDialect": "Romani Dialects",
+  "romaniCulture": "Romani Culture",
+  "romaniPublications": "Romani Publications"
+
 
 }

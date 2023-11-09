@@ -20,13 +20,13 @@ export const RomaniPage = () => {
         <Box>
             <Text
                 fontSize='var(--page-title-size)'
-                paddingLeft='var(--page-padding-left)'
+                marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
             >
                 {t("languageTitle")}
             </Text>
             <Text
                 fontSize='var(--font-size)'
-                paddingLeft='var(--page-padding-left)'
+                marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
                 maxWidth='var(--page-max-width)'
                 paddingRight='var(--page-padding-right)'
                 paddingBottom='var(--page-padding-bottom)'

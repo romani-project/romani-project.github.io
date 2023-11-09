@@ -1,10 +1,11 @@
-import {Box, Text} from "@chakra-ui/react";
+import {Box, Text, useMediaQuery} from "@chakra-ui/react";
 import {Publications} from "../components/Publications.tsx";
 import {useStrapiDataWithQuery} from "../strapi/useStrapiData.ts";
 import {useTranslation} from "react-i18next";
 import {ExtractPublicationsBook} from "../strapi/strapiDataExtractor.ts";
 
 export const PublicationsPage = () => {
+    const [isMobile] = useMediaQuery("(max-width: 750px)");
     const {t} = useTranslation();
     const {data, isLoading, error} = useStrapiDataWithQuery(t('publicationQuery'), ExtractPublicationsBook)
     if (isLoading) {
@@ -16,13 +17,19 @@ export const PublicationsPage = () => {
     }
     return (
         <Box>
-            <Text fontSize="60px" paddingLeft="40px"> Publications </Text>
-            <Text fontSize="16px" paddingLeft="40px" maxWidth="900" paddingRight="40px" paddingBottom="60px"
+            <Text
+                fontSize="60px"
+                marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
             >
-                Da Roma an den Rand der Gesellschaft gedrängt wurden und immer noch werden, ist Wissen über die
-                Geschichte der Roma in der breiten Öffentlichkeit nicht vorhanden. Die nachstehend aufgeführten
-                Factsheets, die in Kooperation mit dem Roma Support Team des Europarats produziert wurden, behandeln die
-                wichtigsten Phasen und Ereignisse der Geschichte der Roma.
+                {t('romaniPublications')}
+            </Text>
+            <Text
+                marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
+                maxWidth="900"
+                paddingRight="40px"
+                paddingBottom="60px"
+            >
+                {t('publicationText')}
             </Text>
 
             {data && (

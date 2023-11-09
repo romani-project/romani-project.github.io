@@ -1,10 +1,11 @@
-import {Box, Text} from '@chakra-ui/react';
+import {Box, Text, useMediaQuery} from '@chakra-ui/react';
 import {ContentBlockAccordion} from "../components/ContentBlockAccordion.tsx";
 import {useStrapiDataWithQuery} from "../strapi/useStrapiData.ts";
-import {ExtractContenBlock, ExtractContentBlockAccordion} from "../strapi/strapiDataExtractor.ts";
+import {ExtractContentBlockAccordion} from "../strapi/strapiDataExtractor.ts";
 import {useTranslation} from "react-i18next";
 
 export const CulturePage = () => {
+    const [isMobile] = useMediaQuery("(max-width: 750px)");
     const {t} = useTranslation();
     const {data, isLoading, error} = useStrapiDataWithQuery(t('cultureQuery'), ExtractContentBlockAccordion)
     if (isLoading) {
@@ -16,12 +17,21 @@ export const CulturePage = () => {
     }
     return (
         <Box>
-            <Text fontSize="60px" paddingLeft="40px"> Romani Kulture </Text>
-            <Text fontSize="16px" paddingLeft="40px" maxWidth="900" paddingRight="40px" paddingBottom="60px"
+            <Text
+                fontSize="var(--page-title-size)"
+                marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
+            >
+                {t('romaniCulture')}
+            </Text>
+            <Text
+                marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
+                maxWidth="900"
+                paddingRight="40px"
+                paddingBottom="60px"
             >
                 {t('cultureText')}
             </Text>
-            {data && data.map((item, index) => (
+            {data && data.map((item) => (
                 <ContentBlockAccordion
                     Title={item.Title}
                     Info={item.Info}
