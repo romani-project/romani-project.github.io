@@ -1,6 +1,7 @@
 import {Box, Flex, Image, Link, Text, useMediaQuery} from '@chakra-ui/react';
 import pdfLinkIcon from '../assets/RP_Icon_PDF-Blau.svg';
 
+// @ts-ignore
 export const ContentBlock = ({headerContent: title, textContent: info, downloadLink: pdfLink}) => {
 
     const [isMobile] = useMediaQuery("(max-width: 750px)");
@@ -24,7 +25,7 @@ export const ContentBlock = ({headerContent: title, textContent: info, downloadL
                     marginY={0}
                     marginTop={isMobile ? "5px" : "30px"}
                     marginBottom={isMobile ? "5px" : "30px"}
-                    fontSize={isMobile ? "35px" : "45px"}
+                    fontSize={isMobile ? "var(--section-title-size-mobile)" : "var(--section-title-size)"}
                 >
                     {title}
                 </Text>

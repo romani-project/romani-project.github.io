@@ -14,7 +14,7 @@ import {DownloadIcon} from "@chakra-ui/icons";
 import {IContentBlockAccordionBlocks} from "../interfaces/IContentBlockAccordion.ts";
 
 export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
-    const [isMobile] = useMediaQuery('(max-width: 750px)');
+    const [isMobile] = useMediaQuery("(max-width: var(--breakpoint-mobile))");
 
     const renderPdfList = () => {
         if (Object.keys(props.PdfData).length === 0) {

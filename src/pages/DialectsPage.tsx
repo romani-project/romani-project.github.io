@@ -16,13 +16,20 @@ export const DialectsPage = () => {
         return <Text>Error fetching data: {error.message}</Text>;
     }
 
-    if (data) {
-        console.log(data[0])
-    }
     return (
         <Box>
-            <Text fontSize="60px" paddingLeft="40px"> Dialects </Text>
-            <Text fontSize="16px" paddingLeft="40px" maxWidth="900" paddingRight="40px" paddingBottom="60px"
+            <Text
+                fontSize='var(--page-title-size)'
+                paddingLeft='var(--page-padding-left)'
+            >
+                Dialects
+            </Text>
+            <Text
+                fontSize='var(--font-size)'
+                paddingLeft='var(--page-padding-left)'
+                maxWidth='var(--page-max-width)'
+                paddingRight='var(--page-padding-right)'
+                paddingBottom='var(--page-padding-bottom)'
             >
                 {t('dialectsText')}
             </Text>
