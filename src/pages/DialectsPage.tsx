@@ -22,7 +22,7 @@ export const DialectsPage = () => {
                 fontSize='var(--page-title-size)'
                 paddingLeft='var(--page-padding-left)'
             >
-                Dialects
+                {t('dialectsTitle')}
             </Text>
             <Text
                 fontSize='var(--font-size)'

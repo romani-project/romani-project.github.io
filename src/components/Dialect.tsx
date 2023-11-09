@@ -1,11 +1,12 @@
 import {CustomAccordion} from "./CustomAccordion.tsx";
 import {IDialect, IDialectText, IMaterial} from "../interfaces/IDialect.ts";
 import {AccordionPanel, Box, Flex, Image, Link, Text, useMediaQuery} from "@chakra-ui/react";
-import {DownloadIcon} from "@chakra-ui/icons";
 import pdfLinkIcon from "../assets/RP_Icon_PDF-Blau.svg";
+import {useTranslation} from "react-i18next";
 
 
 export const Dialect = ({dialect}): IDialect => {
+    const {t} = useTranslation();
     const [isMobile] = useMediaQuery("(max-width: 750px)");
 
     const LabelValue = ({label, value}) => (
@@ -36,11 +37,11 @@ export const Dialect = ({dialect}): IDialect => {
                     marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
                     marginBottom={20}
                 >
-                    <LabelValue label="Bezeichnung" value={dialect.denomination}/>
-                    <LabelValue label="Dialektgruppe" value={dialect.group}/>
-                    <LabelValue label="Verbreitung" value={dialect.distribution}/>
-                    <LabelValue label="Österreich" value={dialect.AT}/>
-                    <LabelValue label="Sprecher in AT" value={dialect.ATSize}/>
+                    <LabelValue label={t('dialectDenomination')} value={dialect.denomination}/>
+                    <LabelValue label={t('dialectGroup')} value={dialect.group}/>
+                    <LabelValue label={t('dialectDistribution')} value={dialect.distribution}/>
+                    <LabelValue label={t('dialectAustria')} value={dialect.AT}/>
+                    <LabelValue label={t('dialectSize')} value={dialect.ATSize}/>
                 </Box>
                 <Box borderTop="1px solid #E2E8F0">
                     <Box marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
@@ -49,7 +50,7 @@ export const Dialect = ({dialect}): IDialect => {
                             fontSize={20}
                             fontWeight={600}
                         >
-                            Texte
+                            {t('dialectText')}
                         </Text>
                         <Text>{dialect.texts}</Text>
                         {dialect.text.map((datum: IDialectText) => {
@@ -101,7 +102,7 @@ export const Dialect = ({dialect}): IDialect => {
                             fontWeight={600}
 
                         >
-                            Lernen
+                            {t('dialectLearning')}
                         </Text>
                         <Text>{dialect.learning}</Text>
                         <Flex direction={isMobile ? "column" : "row"} wrap={"wrap"}>
@@ -115,7 +116,8 @@ export const Dialect = ({dialect}): IDialect => {
                                                 alt="Icon"
                                                 boxSize={24} // Ensure this is a string with units to avoid confusion
                                             />
-                                        </Link>                                    </Box>
+                                        </Link>
+                                    </Box>
                                 )
                             })}
                         </Flex>
@@ -135,7 +137,7 @@ export const Dialect = ({dialect}): IDialect => {
                             href={dialect.lexic.lexikUrl}
                             color={'var(--romani-blue)'}
                         >
-                            RomLex Woerterbuch
+                            {t('romlexDictionary')}
                         </Link>
                     </Box>
                 </Box>

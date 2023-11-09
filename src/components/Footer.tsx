@@ -20,9 +20,6 @@ export function Footer() {
                 wrap="wrap"
             >
                 <Link as={RouterLink} to="/xx">
-                    {'Team'}
-                </Link>
-                <Link as={RouterLink} to="/xx">
                     {t('minorityPromotion')}
                 </Link>
                 <Link as={RouterLink} to="/xx" display="flex" alignItems="center">

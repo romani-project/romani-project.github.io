@@ -23,5 +23,16 @@
   "cultureQuery": "archive-5-culture-engs?populate[0]=Documents.Title&populate[1]=Documents.PDF",
   "publicationQuery": "archiv-6-publications-denglus?populate[0]=Publications.Book&populate[1]=Publications.Authors&populate[2]=Publication.Author&populate[3]=Publications.Pages&populate[4]=Publications.AnthologyJournal&populate[5]=Publications.Year&populate[6]=Publications.Title&populate[7]=Publications.PDF&populate[8]=Publications.URL",
   "languageQuery": "archive-1-sprache-deus?populate=*",
-  "languageTitle": "Romani Sprache"
+  "languageTitle": "Romani Sprache",
+  "dialectDenomination": "Bezeichnung",
+  "dialectGroup": "Gruppe",
+  "dialectDistribution": "Verbreitung",
+  "dialectAustria": "Österreich",
+  "dialectSize": "Specher*innen in AT",
+  "dialectText": "Text",
+  "dialectsLearning": "Lernen",
+  "dialectsLexic": "Lexik",
+  "dialectsTitle": "Dialekte",
+  "romlexDictionary": "Romlex Wörterbuch"
+
 }
