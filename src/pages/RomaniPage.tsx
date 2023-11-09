@@ -19,8 +19,9 @@ export const RomaniPage = () => {
     return (
         <Box>
             <Text
-                fontSize='var(--page-title-size)'
+                fontSize={isMobile ? 'var(--page-title-size-mobile)' : 'var(--page-title-size)'}
                 marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
+                marginY={isMobile ? '10' : '25'}
             >
                 {t("languageTitle")}
             </Text>
@@ -29,7 +30,7 @@ export const RomaniPage = () => {
                 marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
                 maxWidth='var(--page-max-width)'
                 paddingRight='var(--page-padding-right)'
-                paddingBottom='var(--page-padding-bottom)'
+                paddingBottom={isMobile ? 'var(--page-padding-bottom-mobile)' : 'var(--page-padding-bottom)'}
             >
                 {t("languageText")}
             </Text>

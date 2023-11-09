@@ -18,15 +18,17 @@ export const HistoryPage = () => {
     return (
         <Box>
             <Text
-                fontSize="60px"
+                fontSize={isMobile ? 'var(--page-title-size-mobile)' : 'var(--page-title-size)'}
                 marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
+                marginY={isMobile ? '10' : '25'}
             >
                 {t('romaniHistory')}
             </Text>
             <Text
                 marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
                 maxWidth="900" paddingRight="40px"
-                paddingBottom="60px">
+                paddingBottom={isMobile ? 'var(--page-padding-bottom-mobile)' : 'var(--page-padding-bottom)'}
+                >
                 {t('historyText')}
             </Text>
 
