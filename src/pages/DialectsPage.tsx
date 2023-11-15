@@ -27,7 +27,7 @@ export const DialectsPage = () => {
                 {t('romaniDialect')}
             </Text>
             <Text
-                fontSize='var(--font-size)'
+                fontSize={isMobile ? 'var(--font-size)' : 'var(--font-size-page-text)'}
                 marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
                 maxWidth='var(--page-max-width)'
                 paddingRight='var(--page-padding-right)'

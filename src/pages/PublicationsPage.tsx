@@ -25,6 +25,7 @@ export const PublicationsPage = () => {
                 {t('romaniPublications')}
             </Text>
             <Text
+                fontSize={isMobile ? 'var(--font-size)' : 'var(--font-size-page-text)'}
                 marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
                 maxWidth="900"
                 paddingRight="40px"

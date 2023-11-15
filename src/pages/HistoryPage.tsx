@@ -25,6 +25,7 @@ export const HistoryPage = () => {
                 {t('romaniHistory')}
             </Text>
             <Text
+                fontSize={isMobile ? 'var(--font-size)' : 'var(--font-size-page-text)'}
                 marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
                 maxWidth="900" paddingRight="40px"
                 paddingBottom={isMobile ? 'var(--page-padding-bottom-mobile)' : 'var(--page-padding-bottom)'}

@@ -20,8 +20,8 @@ const LanguageToggle = () => {
             border="1px solid var(--romani-blue)"
             onClick={toggleLanguage}
             position={"absolute"}
-            right={1}
-            bottom={isMobile ? 60 : 250}
+            right={25}
+            bottom={25}
             zIndex={1}
         >
             <Text color={activeLanguage === 'de' ? 'var(--romani-blue)' : 'var(--romani-grey)'}>

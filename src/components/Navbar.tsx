@@ -27,7 +27,7 @@ export function Navbar() {
     return (
         <>
             <NavItem
-                to="/"
+                to="/archive"
                 sx={{
                     fontSize: isMobile ? '50px' : '60px',
                     height: isMobile ? '100px' : '160px',
