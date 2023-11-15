@@ -1,4 +1,4 @@
-import {Accordion, AccordionPanel, Box, Flex, Link, Spacer, Text, useMediaQuery} from "@chakra-ui/react";
+import {AccordionPanel, Box, Flex, Link, Spacer, Text, useMediaQuery} from "@chakra-ui/react";
 import {IPublicationsProps} from "../interfaces/IPublicationBook.ts";
 import {CustomAccordion} from "./CustomAccordion.tsx";
 
@@ -13,7 +13,6 @@ export const Publications = ({books, title}: IPublicationsProps) => {
                         direction={isMobile ? "column" : "row"}
                         alignItems="left"
                         borderTop="1px solid #E2E8F0"
-
                     >
                         <Box flex={1}
                              maxWidth="650px"

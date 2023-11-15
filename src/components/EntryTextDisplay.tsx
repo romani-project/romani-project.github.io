@@ -6,10 +6,8 @@ export const EntryTextDisplay = () => {
 
     return (
         <Box
-            p={5} // padding
-            lineHeight="1.6" // line-height
             maxWidth="1200px" // max-width
-            marginX="auto" // horizontal auto margins for centering
+            marginX={125}
         >
             <Text>{t('entryText')}</Text>
         </Box>

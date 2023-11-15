@@ -24,8 +24,8 @@ export const ContentBlock = ({headerContent: title, textContent: info, downloadL
             >
                 <Text
                     marginY={0}
-                    marginTop={isMobile ? "5px" : "30px"}
-                    marginBottom={isMobile ? "5px" : "30px"}
+                    marginTop={isMobile ? 'var(--padding-content-mobile)' : 'var(--padding-content)'}
+                    marginBottom={isMobile ? 'var(--padding-content-mobile)' : 'var(--padding-content)'}
                     fontSize={isMobile ? "var(--section-title-size-mobile)" : "var(--section-title-size)"}
                 >
                     {title}

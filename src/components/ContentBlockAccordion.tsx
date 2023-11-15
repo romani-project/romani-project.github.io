@@ -63,9 +63,13 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                 justifyContent="space-between"
                 borderTop="1px solid black"
                 width="100%"
+                bgColor={"green"}
             >
                 <Box flex="1">
                     <Text
+                        marginY={0}
+                        marginTop={isMobile ? 'var(--padding-content-mobile)' : 'var(--padding-content)'}
+                        marginBottom={isMobile ? 'var(--padding-content-mobile)' : 'var(--padding-content)'}
                         fontSize={isMobile ? "var(--section-title-size-mobile)" : "var(--section-title-size)"}
                         marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
                     >
@@ -76,7 +80,12 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                     flex="1"
                     minWidth="200px"
                 >
-                    <Text fontSize="16px" maxWidth="450px">
+                    <Text
+                        marginY={0}
+                        marginTop={isMobile ? 'var(--padding-content-mobile)' : 'var(--padding-content)'}
+                        marginBottom={isMobile ? 'var(--padding-content-mobile)' : 'var(--padding-content)'}
+                        maxWidth="450px"
+                    >
                         {props.Info}
                     </Text>
                 </Box>
@@ -104,6 +113,9 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                     width="100%"
                 >
                     <Text
+                        marginY={0}
+                        marginTop={isMobile ? 'var(--padding-content-mobile)' : 'var(--padding-content)'}
+                        marginBottom={isMobile ? 'var(--padding-content-mobile)' : 'var(--padding-content)'}
                         fontSize='var(--section-title-size-mobile)'
                         marginLeft='var(--content-margin-left-mobile)'
                     >
@@ -113,8 +125,11 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                 </Flex>
                 <Box my={2} >
                     <Text
+                        marginY={0}
+                        marginTop={isMobile ? 'var(--padding-content-mobile)' : 'var(--padding-content)'}
+                        marginBottom={isMobile ? 'var(--padding-content-mobile)' : 'var(--padding-content)'}
                         marginLeft='var(--content-margin-left-mobile)'
-                        fontSize="16px">
+                    >
                         {props.Info}
                     </Text>
                 </Box>

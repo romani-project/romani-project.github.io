@@ -8,7 +8,7 @@ export const EntryImageDisplay = () => {
                 boxSize={'100%'}
                 src={imageSrc}
                 alt="Description"
-                maxHeight={750}
+                maxHeight={'100%'}
             />
     );
 };
