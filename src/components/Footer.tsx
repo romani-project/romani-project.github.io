@@ -4,6 +4,7 @@ import {useTranslation} from 'react-i18next';
 import bka_en from '../assets/BKA_Logo_eng.svg';
 import bka_de from '../assets/BKA_Logo_deu.svg';
 
+const bkaLink = 'https://www.bundeskanzleramt.gv.at/themen/volksgruppen.html';
 export function Footer() {
     const {t, i18n} = useTranslation();
     const bkaIcon = i18n.language.startsWith('de') ? bka_de : bka_en;
@@ -19,10 +20,17 @@ export function Footer() {
                 justifyContent="space-around"
                 wrap="wrap"
             >
-                <Link as={RouterLink} to="/xx">
+                <Link
+                    href={bkaLink}
+                    isExternal
+                >
                     {t('minorityPromotion')}
                 </Link>
-                <Link as={RouterLink} to="/xx" display="flex" alignItems="center">
+                <Link
+                    href={bkaLink}
+                    isExternal
+                    display="flex"
+                    alignItems="center">
                     <Image
                         src={bkaIcon}
                         alt="Icon"
@@ -30,10 +38,10 @@ export function Footer() {
                         height={50}
                     />
                 </Link>
-                <Link as={RouterLink} to="/xx">
+                <Link as={RouterLink} to="/impressum">
                     {t('imprint')}
                 </Link>
-                <Link as={RouterLink} to="/xx">
+                <Link as={RouterLink} to="/hi">
                     {t('privacyPolicy')}
                 </Link>
             </HStack>
