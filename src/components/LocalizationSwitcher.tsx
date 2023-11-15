@@ -17,7 +17,7 @@ const LanguageToggle = () => {
         <Circle
             size={isMobile ? "58px" : "80px"}
             bg="white"
-            border="2px solid var(--romani-blue)"
+            border="1px solid var(--romani-blue)"
             onClick={toggleLanguage}
             position={"absolute"}
             right={1}

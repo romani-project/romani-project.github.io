@@ -61,7 +61,7 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                 direction="row"
                 alignItems="center"
                 justifyContent="space-between"
-                borderTop="2px solid black"
+                borderTop="1px solid black"
                 width="100%"
             >
                 <Box flex="1">
@@ -94,7 +94,7 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
             <AccordionButton
                 as={Flex}
                 direction="column"
-                borderTop="2px solid black"
+                borderTop="1px solid black"
                 width="100%"
             >
                 <Flex

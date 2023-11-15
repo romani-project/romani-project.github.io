@@ -4,7 +4,7 @@ export const MobileHeader = () => {
     return (
         <Flex
             as="header"
-            borderBottom="2px solid black"
+            borderBottom="1px solid black"
             justifyContent="space-between"
             alignItems="center"
             padding="0 20px"

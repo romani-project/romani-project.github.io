@@ -11,8 +11,8 @@ export function Navbar() {
         alignItems: 'center',
         justifyContent: 'start',
         fontSize: isMobile ? '16px' : '20px',
-        paddingLeft: isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)',
-        borderBottom: '2px solid black',
+        paddingLeft: isMobile ? 'var(--content-margin-left-mobile)' : '20px',
+        borderBottom: '1px solid black',
         transition: 'background 0.3s ease',
         height: isMobile ? '45px' : '60px',
         minHeight: isMobile ? '45px' : '60px'
