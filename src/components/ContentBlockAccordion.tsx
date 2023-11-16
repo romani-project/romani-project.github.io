@@ -43,8 +43,8 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                                 <Image
                                     src={pdfLinkIcon}
                                     alt="Icon"
-                                    width={50}
-                                    height={50}
+                                    width={25}
+                                    height={25}
                                 /> </Link>
                         </ListItem>
                     </>
@@ -63,7 +63,6 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                 justifyContent="space-between"
                 borderTop="1px solid black"
                 width="100%"
-                bgColor={"green"}
             >
                 <Box flex="1">
                     <Text
@@ -78,13 +77,12 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                 </Box>
                 <Box
                     flex="1"
-                    minWidth="200px"
                 >
                     <Text
                         marginY={0}
                         marginTop={isMobile ? 'var(--padding-content-mobile)' : 'var(--padding-content)'}
                         marginBottom={isMobile ? 'var(--padding-content-mobile)' : 'var(--padding-content)'}
-                        maxWidth="450px"
+                        maxWidth="550px"
                     >
                         {props.Info}
                     </Text>
@@ -142,8 +140,7 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
         <Accordion allowToggle width="100%">
             <AccordionItem>
                 {isMobile ? renderMobileLayout() : renderDesktopLayout()}
-                <AccordionPanel pb={4}>
-                    <Divider my={25}/>
+                <AccordionPanel pt={0}>
                     {renderPdfList()}
                 </AccordionPanel>
             </AccordionItem>

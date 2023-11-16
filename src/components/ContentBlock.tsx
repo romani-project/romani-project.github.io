@@ -40,6 +40,8 @@ export const ContentBlock = ({headerContent: title, textContent: info, downloadL
                     <Box flex="1">
                         <Text
                             marginY={0}
+                            marginTop={isMobile ? 'var(--padding-content-mobile)' : 'var(--padding-content)'}
+                            marginBottom={isMobile ? 'var(--padding-content-mobile)' : 'var(--padding-content)'}
                             maxWidth="350px"
                             marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
                         >
@@ -50,8 +52,8 @@ export const ContentBlock = ({headerContent: title, textContent: info, downloadL
                         <Image
                             src={pdfLinkIcon}
                             alt="Icon"
-                            width={50}
-                            height={50}
+                            width={35}
+                            height={35}
                         />
                     </Link>
                 </Flex>
@@ -61,7 +63,10 @@ export const ContentBlock = ({headerContent: title, textContent: info, downloadL
                     <Box flex="1" minWidth="200px">
                         <Text
                             marginY={0}
-                            maxWidth="450px"
+                            marginTop={isMobile ? 'var(--padding-content-mobile)' : 'var(--padding-content)'}
+                            marginBottom={isMobile ? 'var(--padding-content-mobile)' : 'var(--padding-content)'}
+                            maxWidth="550px"
+
                         >
                             {info}
                         </Text>
@@ -70,8 +75,8 @@ export const ContentBlock = ({headerContent: title, textContent: info, downloadL
                         <Image
                             src={pdfLinkIcon}
                             alt="Icon"
-                            width={60}
-                            height={60}
+                            width={35}
+                            height={35}
                         /> </Link>
                 </>
             )}

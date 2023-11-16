@@ -23,7 +23,7 @@ export const AustriaPage = () => {
             <Text
                 fontSize={isMobile ? 'var(--page-title-size-mobile)' : 'var(--page-title-size)'}
                 marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
-                marginY={isMobile ? '10' : '25'}
+                marginY={isMobile ? '10' : '40'}
             >
                 {t('romaniAustria')}
             </Text>

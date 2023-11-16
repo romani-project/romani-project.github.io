@@ -18,7 +18,11 @@ export const Publications = ({books, title}: IPublicationsProps) => {
                              maxWidth="650px"
                              marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
                         >
-                            <Text fontWeight="bold">{item.Author || item.Authors}</Text>
+                            <Text
+                                fontWeight="bold"
+                            >
+                                {item.Author || item.Authors}
+                            </Text>
                             {item.PdfLinks && item.PdfLinks.length > 0 ? (<>
                                 <Link href={item.PdfLinks[0]} isExternal color="var(--romani-blue)">
                                     {item.Title}

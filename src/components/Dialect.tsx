@@ -7,7 +7,7 @@ import {useTranslation} from "react-i18next";
 
 export const Dialect = ({dialect}): IDialect => {
     const {t} = useTranslation();
-    const [isMobile] = useMediaQuery("(max-width: 750px)");
+    const [isMobile] = useMediaQuery("(max-width: 1250px)"); //TODO: HACK?
 
     const LabelValue = ({label, value}) => (
         <Flex
@@ -100,12 +100,11 @@ export const Dialect = ({dialect}): IDialect => {
                         <Text
                             fontSize={20}
                             fontWeight={600}
-
                         >
                             {t('dialectsLearning')}
                         </Text>
                         <Text>{dialect.learning}</Text>
-                        <Flex direction={isMobile ? "column" : "row"} wrap={"wrap"}>
+                        <Flex direction={isMobile ? "column" : "row"}>
                             {dialect.materials.map((datum: IMaterial) => {
                                 return (
                                     <Box flex={1}>
