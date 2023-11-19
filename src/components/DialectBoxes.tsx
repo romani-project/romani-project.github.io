@@ -48,17 +48,15 @@ export const DialectBoxes = () => {
                 wrap="wrap"
                 marginLeft={isMobile ? 10 : 40}
                 marginRight={isMobile ? 10 : 40}
-
             >
                 {boxesData.map((box, index) => (
                     <VStack
                         key={index}
                         flex="1"
                         minW="200px"
-                        minHeight="300px"
+                        minHeight="200px"
                         alignItems="flex-start"
                         m="10px"
-                        spacing="10px"
                     >
                         <Box
                             w="100%"
@@ -83,6 +81,7 @@ export const DialectBoxes = () => {
                             color="gray.600"
                             textAlign="left"
                             w="100%"
+                            marginY={0}
                         >
                             {box.description}
                         </Text>
@@ -104,7 +103,6 @@ export const DialectBoxes = () => {
                         minHeight="200px"
                         alignItems="flex-start"
                         m="10px"
-                        spacing="10px"
                     >
                         <Box
                             w="100%"
@@ -129,6 +127,7 @@ export const DialectBoxes = () => {
                             color="gray.600"
                             textAlign="left"
                             w="100%"
+                            marginY={0}
                         >
                             {box.description}
                         </Text>
