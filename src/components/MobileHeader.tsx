@@ -2,6 +2,7 @@ import {Flex, Image, Link, Text} from '@chakra-ui/react';
 import {Link as RouterLink} from "react-router-dom";
 import Logo from "../assets/RP_Logo.svg";
 import {useTranslation} from "react-i18next";
+import {MobileNavbar} from "./MobileNavbar.tsx";
 
 export const MobileHeader = () => {
     const {t} = useTranslation();
@@ -12,7 +13,6 @@ export const MobileHeader = () => {
             borderBottom="1px solid black"
             justifyContent="space-between"
             alignItems="center"
-            padding="0 20px"
             height="40px"
         >
             <Link as={RouterLink} to="">
@@ -24,9 +24,7 @@ export const MobileHeader = () => {
                     marginEnd="10px" // Optional: Adds space after the logo
                 />
             </Link>
-            <Link as={RouterLink} to="/archive">
-                <Text>{t('archive')}</Text>
-            </Link>
+            <MobileNavbar></MobileNavbar>
         </Flex>
     );
 };
