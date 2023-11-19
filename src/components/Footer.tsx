@@ -1,4 +1,4 @@
-import {Box, Link, Image, Text, HStack} from '@chakra-ui/react';
+import {Box, Link, Image, Text, HStack, useMediaQuery} from '@chakra-ui/react';
 import {Link as RouterLink} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 import bka_en from '../assets/BKA_Logo_eng.svg';
@@ -8,6 +8,11 @@ const bkaLink = 'https://www.bundeskanzleramt.gv.at/themen/volksgruppen.html';
 export function Footer() {
     const {t, i18n} = useTranslation();
     const bkaIcon = i18n.language.startsWith('de') ? bka_de : bka_en;
+    const [isMobile] = useMediaQuery("(max-width: 750px)");
+    const linkStyle = {
+        fontSize: isMobile ? "12px" : "inherit", // Use "10px" font size on mobile
+        // Other styles can be added here
+    };
 
     return (
         <Box
@@ -23,6 +28,7 @@ export function Footer() {
                 <Link
                     href={bkaLink}
                     isExternal
+                    sx={linkStyle}
                 >
                     {t('minorityPromotion')}
                 </Link>
@@ -30,18 +36,29 @@ export function Footer() {
                     href={bkaLink}
                     isExternal
                     display="flex"
-                    alignItems="center">
+                    alignItems="center"
+                    sx={linkStyle}
+                >
+
                     <Image
                         src={bkaIcon}
                         alt="Icon"
-                        width={200}
-                        height={50}
+                        width={isMobile ? 150 : 200}
+                        height={isMobile ? 35 : 50}
                     />
                 </Link>
-                <Link as={RouterLink} to="/impressum">
+                <Link
+                    as={RouterLink}
+                    to="/impressum"
+                    sx={linkStyle}
+                >
                     {t('imprint')}
                 </Link>
-                <Link as={RouterLink} to="/hi">
+                <Link
+                    as={RouterLink}
+                    to="/hi"
+                    sx={linkStyle}
+                >
                     {t('privacyPolicy')}
                 </Link>
             </HStack>
