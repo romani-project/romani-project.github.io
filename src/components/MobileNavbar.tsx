@@ -12,7 +12,7 @@ export function MobileNavbar() {
             as={NavLink}
             to={to}
             style={{
-                fontSize: '20px',
+                fontSize: '18px',
                 padding: '15px',
                 color: 'white', // Set text color to white
                 fontWeight: 'normal', // Adjust font-weight as needed

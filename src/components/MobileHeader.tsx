@@ -14,6 +14,7 @@ export const MobileHeader = () => {
             justifyContent="space-between"
             alignItems="center"
             height="40px"
+            zIndex={99}
         >
             <Link as={RouterLink} to="">
                 <Image

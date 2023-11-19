@@ -43,7 +43,7 @@ export const HomePage = () => {
                 Graz her.
             </Text>
             <Box
-                padding={isMobile ? 10 : 150}
+                padding={isMobile ? 10 : 180}
             >
                 <YouTubeEmbed
                     title="Title of Illustration"
@@ -75,7 +75,7 @@ Initiator des [romani] Projekt ist der Forscher Mozes F. Heinschink. Er stellte 
             </Text>
             <Box
                 marginTop={isMobile ? 40 : 75}
-                padding={isMobile ? 10 : 150}
+                padding={isMobile ? 10 : 180}
                 bgColor={"var(--romani-blue)"}
             >
                 <YouTubeEmbed

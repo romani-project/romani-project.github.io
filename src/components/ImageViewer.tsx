@@ -1,6 +1,6 @@
 import React from 'react';
 import {Box, Text, useMediaQuery} from '@chakra-ui/react';
-import imageSrc from '../assets/entry_02.jpg'; // Replace with your actual image path
+import imageSrc from '../assets/entry_01.jpg'; // Replace with your actual image path
 
 export const ImageViewer = () => {
     const [isMobile] = useMediaQuery("(max-width: 750px)");
