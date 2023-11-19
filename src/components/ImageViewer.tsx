@@ -1,8 +1,10 @@
 import React from 'react';
-import { Box, Text } from '@chakra-ui/react';
+import {Box, Text, useMediaQuery} from '@chakra-ui/react';
 import imageSrc from '../assets/entry_02.jpg'; // Replace with your actual image path
 
 export const ImageViewer = () => {
+    const [isMobile] = useMediaQuery("(max-width: 750px)");
+
     return (
         <Box position="relative" width="100vw" height="100vh" overflow="hidden">
             {/* Background image */}
@@ -26,7 +28,7 @@ export const ImageViewer = () => {
                 height="100%"
             >
                 <Text
-                    fontSize="180px" // Adjust the font size as needed
+                    fontSize={isMobile ? 55 : 180}
                     color="transparent"
                     textAlign="center"
                     bgImage={`url(${imageSrc})`}
