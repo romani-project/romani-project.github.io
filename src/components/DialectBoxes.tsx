@@ -69,7 +69,7 @@ export const DialectBoxes = () => {
                             boxShadow="base"
                         >
                             <Text
-                                fontSize="65"
+                                fontSize={isMobile ? 50 : 65}
                                 color="black"
                                 textAlign={"center"}
                             >
@@ -78,7 +78,6 @@ export const DialectBoxes = () => {
                         </Box>
                         <Text
                             fontSize="md"
-                            color="gray.600"
                             textAlign="left"
                             w="100%"
                             marginY={0}
@@ -115,7 +114,7 @@ export const DialectBoxes = () => {
                             boxShadow="base"
                         >
                             <Text
-                                fontSize="65"
+                                fontSize={isMobile ? 50 : 65}
                                 color="black"
                                 textAlign={"center"}
                             >
@@ -124,7 +123,6 @@ export const DialectBoxes = () => {
                         </Box>
                         <Text
                             fontSize="md"
-                            color="gray.600"
                             textAlign="left"
                             w="100%"
                             marginY={0}
