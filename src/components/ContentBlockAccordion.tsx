@@ -22,7 +22,7 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
         }
 
         return (
-            <List borderTop="1px solid #E2E8F0" padding="0">
+            <List padding="0">
                 {Object.entries(props.PdfData).map(([key, {name, link}]) => (
                     <>
                         <ListItem key={key} borderTop="1px solid #E2E8F0" margin="0">
