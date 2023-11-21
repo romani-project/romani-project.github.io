@@ -39,7 +39,7 @@ export const HomePage = () => {
                 {t('landingPageExplanation')}
             </Text>
             <Box
-                padding={isMobile ? 10 : 180}
+                padding={isMobile ? 10 : 100}
             >
                 <YouTubeEmbed
                     title="Title of Illustration"
@@ -52,7 +52,7 @@ export const HomePage = () => {
                 maxWidth={1600}
                 marginY={0}
                 fontSize={isMobile ? 15 : 40}
-                marginTop={isMobile ? 40 : 75}
+                marginTop={isMobile ? 30 : 45}
                 marginLeft={isMobile ? 10 : 40}
             >
                 {t('landingPageText')}
@@ -62,14 +62,14 @@ export const HomePage = () => {
                 maxWidth={1600}
                 marginY={0}
                 fontSize={isMobile ? 15 : 40}
-                marginTop={isMobile ? 40 : 75}
+                marginTop={isMobile ? 30 : 45}
                 marginLeft={isMobile ? 10 : 40}
             >
                 {t('landingPageText2')}
             </Text>
             <Box
                 marginTop={isMobile ? 40 : 75}
-                padding={isMobile ? 10 : 180}
+                padding={isMobile ? 10 : 100}
                 bgColor={"var(--romani-blue)"}
             >
                 <YouTubeEmbed
