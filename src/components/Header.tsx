@@ -12,7 +12,6 @@ export const Header = () => {
             borderBottom="1px solid black"
             justifyContent="space-between"
             alignItems="center"
-            padding="0 20px"
             height="40px"
         >
             {/* Left Box for Logo */}
@@ -21,22 +20,28 @@ export const Header = () => {
                     <Image
                         src={Logo}
                         alt="Icon"
-                        width="135px"
+                        minWidth="128px"
+                        width="128px"
                         height="auto"
                     />
                 </Link>
             </Box>
+            <Link as={RouterLink} to="/archive">
 
             <Box flex="1" textAlign="center">
-                <Link as={RouterLink} to="/archive">
                     <Text>
                         {t('archive')}
                     </Text>
-                </Link>
             </Box>
+            </Link>
 
-            <Box>
-                <Text>{'[]'}</Text>
+            <Box
+                minWidth={128}
+                >
+                <Text
+                    marginRight={10}
+                    textAlign={'right'}
+                >{'[]'}</Text>
             </Box>
         </Flex>
     );
