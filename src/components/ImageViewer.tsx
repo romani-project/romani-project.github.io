@@ -23,7 +23,7 @@ export const ImageViewer = () => {
             <Box
                 position="absolute"
                 top="0"
-                pt="6vh" // Fixed padding from top, adjust value as needed
+                pt="6vh"
                 width="100%"
                 height="100%"
             >
@@ -37,15 +37,8 @@ export const ImageViewer = () => {
                     bgSize="cover"
                     bgClip="text"
                     sx={{
-                        WebkitTextStroke: '1px rgba(0, 0, 0, 1)', // Adds a border around the text
-                    }}
-                    _after={{
-                        content: '""',
-                        position: 'absolute',
-                        width: 'full',
-                        height: 'full',
-                        backgroundColor: 'rgba(255, 255, 255, 1)', // Slightly dark overlay with 0.1 opacity
-                        zIndex: -1,
+                        // WebkitTextStroke: '1px rgba(27, 104, 210, 0.8)', // Adds a border around the text
+                        WebkitTextStroke: '1px rgba(255, 255, 255, 0.4)', // Adds a border around the text
                     }}
                 >
                     romani [project]
