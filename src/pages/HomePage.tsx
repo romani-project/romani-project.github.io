@@ -2,9 +2,11 @@ import {Flex, Text, Box, useMediaQuery} from "@chakra-ui/react";
 import {ImageViewer} from "../components/ImageViewer.tsx";
 import {DialectBoxes} from "../components/DialectBoxes.tsx";
 import YouTubeEmbed from "../components/YouTubeEmbed.tsx";
+import {useTranslation} from "react-i18next";
 
 export const HomePage = () => {
     const [isMobile] = useMediaQuery("(max-width: 750px)");
+    const {t} = useTranslation();
 
     return (
         <Flex
@@ -18,15 +20,13 @@ export const HomePage = () => {
                 marginTop={isMobile ? 40 : 75}
                 marginLeft={isMobile ? 10 : 40}
             >
-                Das vor allem von der Volksgruppenförderung des Bundeskanzleramts unterstützte [romani] Projekt widmet
-                sich der Dokumentation der Sprache der größten Minderheit Europas, dem Romani oder Romanes. Es zeichnet
-                sich durch seine Ausrichtung als angewandte Forschung im öffentlichen Interesse aus.
+                {t('landingPageIntro')}
             </Text>
             <Text
                 marginLeft={isMobile ? 10 : 40}
                 fontSize={22}
             >
-                Die Dialekte sind vielseitig
+                {t('landingPageDialects')}
             </Text>
             <DialectBoxes></DialectBoxes>
             <Text
@@ -36,11 +36,7 @@ export const HomePage = () => {
                 marginTop={isMobile ? 40 : 75}
                 marginLeft={isMobile ? 10 : 40}
             >
-                Initiator des [romani] Projekt ist der Forscher Mozes F. Heinschink.
-                Er stellte als Mitglied des Vereins Romano Centro den Kontakt
-                zwischen Emmerich Gärtner-Horvath – mittlerweile Vorsitzender
-                des Volksgruppenbeirats – und Mitarbeiter*innen des Instituts für Sprachwissenschaft der Universität
-                Graz her.
+                {t('landingPageExplanation')}
             </Text>
             <Box
                 padding={isMobile ? 10 : 180}
@@ -48,8 +44,7 @@ export const HomePage = () => {
                 <YouTubeEmbed
                     title="Title of Illustration"
                     videoId="dQw4w9WgXcQ"
-                    description="Initiator des [romani] Projekt ist der Forscher Mozes F. Heinschink. Er stellte als Mitglied des Vereins Romano Centro den Kontakt zwischen Emmerich Gärtner-Horvath – mittlerweile Vorsitzender des Volksgruppenbeirats – und Mitarbeiter*innen des Instituts für Sprachwissenschaft der Universität Graz her.
-Initiator des [romani] Projekt ist der Forscher Mozes F. Heinschink. Er stellte als Mitglied des Vereins Romano Centro den Kontakt zwischen Emmerich Gärtner-Horvath – mittlerweile Vorsitzender des Volksgruppenbeirats – und Mitarbeiter*innen des Instituts für Sprachwissenschaft der Universität Graz her."
+                    description={t('landingPageText')}
                     fontColor={"var(--romani-blue)"}
                 />
             </Box>
@@ -60,18 +55,17 @@ Initiator des [romani] Projekt ist der Forscher Mozes F. Heinschink. Er stellte 
                 marginTop={isMobile ? 40 : 75}
                 marginLeft={isMobile ? 10 : 40}
             >
-                Zu Beginn des [romani] Projekt steht die Kodifizierung und Didaktisierung des Roman, wie das Burgenland-Romanes in der Eigenbezeichnung heißt. Ab 1999 in Medien und Unterricht präsent, wird Roman 2011 von der UNESCO zum immateriellen Kulturerbe der Republik Österreich erklärt. 1996 startet die vom Wiener Verein Romano Centro initiierte Kodifizierung des Lovara-Romani.
-                Internationale Unterstützung, vor allem seitens der Europäischen Union, der Open Society Foundation und des Europarats ermöglichen die Dokumentation der Pluralität europäischer Rom*nija.
+                {t('landingPageText')}
             </Text>
+
             <Text
                 maxWidth={1600}
                 marginY={0}
-                fontSize={isMobile ? 15 : 22}
+                fontSize={isMobile ? 15 : 40}
                 marginTop={isMobile ? 40 : 75}
                 marginLeft={isMobile ? 10 : 40}
             >
-                Ergebnisse davon sind u.a. die Factsheets on Romani Culture, History and Language des Europarats, die im Rahmen
-                des EU-Projekts QualiRom erarbeiteten Lehrmaterialien und RomLex; eine unter Beteiligung von 16 jungen Rom*nija erstellte lexikalische Datenbank, die heute die weltweit primäre Ressource zum Vokabular des Romanes ist.
+                {t('landingPageText2')}
             </Text>
             <Box
                 marginTop={isMobile ? 40 : 75}
@@ -81,8 +75,7 @@ Initiator des [romani] Projekt ist der Forscher Mozes F. Heinschink. Er stellte 
                 <YouTubeEmbed
                     title="Interviews"
                     videoId="dQw4w9WgXcQ"
-                    description="Initiator des [romani] Projekt ist der Forscher Mozes F. Heinschink. Er stellte als Mitglied des Vereins Romano Centro den Kontakt zwischen Emmerich Gärtner-Horvath – mittlerweile Vorsitzender des Volksgruppenbeirats – und Mitarbeiter*innen des Instituts für Sprachwissenschaft der Universität Graz her.
-Initiator des [romani] Projekt ist der Forscher Mozes F. Heinschink. Er stellte als Mitglied des Vereins Romano Centro den Kontakt zwischen Emmerich Gärtner-Horvath – mittlerweile Vorsitzender des Volksgruppenbeirats – und Mitarbeiter*innen des Instituts für Sprachwissenschaft der Universität Graz her."
+                    description={""}
                     fontColor={"white"}
                 />
             </Box>
@@ -93,7 +86,7 @@ Initiator des [romani] Projekt ist der Forscher Mozes F. Heinschink. Er stellte 
                 marginTop={isMobile ? 40 : 75}
                 marginLeft={isMobile ? 10 : 40}
                 >
-                Team und Beteilgte – [romani] projects
+                Team – [romani] projects
             </Text>
 
             <Text
