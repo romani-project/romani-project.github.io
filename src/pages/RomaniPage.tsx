@@ -5,7 +5,7 @@ import {useStrapiDataWithQuery} from "../strapi/useStrapiData.ts";
 import {ExtractContenBlock} from "../strapi/strapiDataExtractor.ts";
 
 export const RomaniPage = () => {
-    const [isMobile] = useMediaQuery("(max-width: var(--mobile-breakpoint))");
+    const [isMobile] = useMediaQuery("(max-width: 1200px)")
     const {t} = useTranslation();
     const {data, isLoading, error} = useStrapiDataWithQuery(t('languageQuery'), ExtractContenBlock)
     if (isLoading) {
