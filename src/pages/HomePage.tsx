@@ -25,6 +25,7 @@ export const HomePage = () => {
             <Text
                 marginLeft={isMobile ? 10 : 40}
                 fontSize={22}
+                marginTop={isMobile ? 40 : 75}
             >
                 {t('landingPageDialects')}
             </Text>
