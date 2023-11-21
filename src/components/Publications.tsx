@@ -35,6 +35,7 @@ export const Publications = ({books, title}: IPublicationsProps) => {
                             </>) : item.URL ? (<Link href={item.URL} isExternal color="var(--romani-blue)">
                                 {item.Title}
                             </Link>) : (<Text>{item.Title}</Text>)}
+                            <Box h={17}></Box>
                         </Box>
                         <Spacer/>
                         <Box
