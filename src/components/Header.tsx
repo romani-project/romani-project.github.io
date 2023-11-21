@@ -1,10 +1,10 @@
-import {Flex, Image, Link, Text} from '@chakra-ui/react';
+import { Box, Flex, Image, Link, Text } from '@chakra-ui/react';
 import Logo from '../assets/RP_Logo.svg';
-import {useTranslation} from 'react-i18next';
-import {Link as RouterLink} from "react-router-dom";
+import { useTranslation } from 'react-i18next';
+import { Link as RouterLink } from "react-router-dom";
 
 export const Header = () => {
-    const {t} = useTranslation();
+    const { t } = useTranslation();
 
     return (
         <Flex
@@ -15,19 +15,29 @@ export const Header = () => {
             padding="0 20px"
             height="40px"
         >
-            <Link as={RouterLink} to="">
-                <Image
-                    src={Logo}
-                    alt="Icon"
-                    width="135px" // Example fixed width
-                    height="auto" // Maintain aspect ratio
-                    marginEnd="10px" // Optional: Adds space after the logo
-                />
-            </Link>
-            <Link as={RouterLink} to="/archive">
-                <Text>{t('archive')}</Text>
-            </Link>
-            <Text>{'[]'}</Text>
+            {/* Left Box for Logo */}
+            <Box>
+                <Link as={RouterLink} to="">
+                    <Image
+                        src={Logo}
+                        alt="Icon"
+                        width="135px"
+                        height="auto"
+                    />
+                </Link>
+            </Box>
+
+            <Box flex="1" textAlign="center">
+                <Link as={RouterLink} to="/archive">
+                    <Text>
+                        {t('archive')}
+                    </Text>
+                </Link>
+            </Box>
+
+            <Box>
+                <Text>{'[]'}</Text>
+            </Box>
         </Flex>
     );
 };
