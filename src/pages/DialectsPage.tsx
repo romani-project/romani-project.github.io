@@ -5,7 +5,7 @@ import {ExtractDialects} from "../strapi/strapiDataExtractor.ts";
 import {useTranslation} from "react-i18next";
 
 export const DialectsPage = () => {
-    const [isMobile] = useMediaQuery("(max-width: 750px)");
+    const [isMobile] = useMediaQuery("(max-width: 966px)");
     const {t} = useTranslation();
     const {data, isLoading, error} = useStrapiDataWithQuery(t('dialectsQuery'), ExtractDialects)
 

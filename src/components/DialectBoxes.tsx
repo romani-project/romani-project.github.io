@@ -1,6 +1,6 @@
 import {VStack, Box, Flex, Text, useMediaQuery} from "@chakra-ui/react";
 export const DialectBoxes = () => {
-    const [isMobile] = useMediaQuery("(max-width: 750px)");
+    const [isMobile] = useMediaQuery("(max-width: 966px)");
 
     const boxesData = [
         {

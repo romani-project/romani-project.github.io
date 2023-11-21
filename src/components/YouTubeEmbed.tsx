@@ -2,7 +2,7 @@ import React from 'react';
 import { Box, Text, AspectRatio, useMediaQuery } from '@chakra-ui/react';
 
 const YouTubeEmbed = ({ title, videoId, description, fontColor }) => {
-    const [isMobile] = useMediaQuery("(max-width: 750px)");
+    const [isMobile] = useMediaQuery("(max-width: 966px)");
     const videoSrc = `https://www.youtube.com/embed/${videoId}`;
 
     return (

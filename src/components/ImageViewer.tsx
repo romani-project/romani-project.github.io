@@ -3,7 +3,7 @@ import {Box, Text, useMediaQuery} from '@chakra-ui/react';
 import imageSrc from '../assets/Landingpage_01.jpg'
 
 export const ImageViewer = () => {
-    const [isMobile] = useMediaQuery("(max-width: 750px)");
+    const [isMobile] = useMediaQuery("(max-width: 966px)");
 
     return (
         <Box position="relative" width="100vw" height="100vh" overflow="hidden">

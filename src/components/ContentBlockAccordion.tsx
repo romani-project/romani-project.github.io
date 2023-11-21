@@ -1,21 +1,23 @@
 import {
-    Flex,
-    Text,
-    Box,
-    useMediaQuery,
-    Divider,
     Accordion,
-    AccordionItem,
     AccordionButton,
+    AccordionIcon,
+    AccordionItem,
     AccordionPanel,
-    AccordionIcon, List, ListItem, Link, Image,
+    Box,
+    Flex,
+    Image,
+    Link,
+    List,
+    ListItem,
+    Text,
+    useMediaQuery,
 } from '@chakra-ui/react';
 import {IContentBlockAccordionBlocks} from "../interfaces/IContentBlockAccordion.ts";
 import pdfLinkIcon from "../assets/RP_Icon_PDF-Blau.svg";
 
 export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
-    const [isMobile] = useMediaQuery("(max-width: 750px)");
-
+        const [isMobile] = useMediaQuery("(max-width: 1200px)")
     const renderPdfList = () => {
         if (Object.keys(props.PdfData).length === 0) {
             return <p>No PDFs available</p>;

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 export const EntryTextDisplay = () => {
     const { t } = useTranslation();
-    const [isMobile] = useMediaQuery("(max-width: 750px)");
+    const [isMobile] = useMediaQuery("(max-width: 966px)");
 
     return (
         <Box

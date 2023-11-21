@@ -5,7 +5,7 @@ import {useTranslation} from "react-i18next";
 import {ExtractContentBlockAccordion} from "../strapi/strapiDataExtractor.ts";
 
 export const HistoryPage = () => {
-    const [isMobile] = useMediaQuery("(max-width: 750px)");
+    const [isMobile] = useMediaQuery("(max-width: 966px)");
     const {t} = useTranslation();
     const {data, isLoading, error} = useStrapiDataWithQuery(t('historyQuery'), ExtractContentBlockAccordion)
     if (isLoading) {

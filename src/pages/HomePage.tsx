@@ -5,7 +5,7 @@ import YouTubeEmbed from "../components/YouTubeEmbed.tsx";
 import {useTranslation} from "react-i18next";
 
 export const HomePage = () => {
-    const [isMobile] = useMediaQuery("(max-width: 750px)");
+    const [isMobile] = useMediaQuery("(max-width: 966px)");
     const {t} = useTranslation();
 
     return (

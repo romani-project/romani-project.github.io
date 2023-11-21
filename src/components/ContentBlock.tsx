@@ -4,7 +4,7 @@ import pdfLinkIcon from '../assets/RP_Icon_PDF-Blau.svg';
 // @ts-ignore
 export const ContentBlock = ({headerContent: title, textContent: info, downloadLink: pdfLink}) => {
 
-    const [isMobile] = useMediaQuery("(max-width: 750px)");
+    const [isMobile] = useMediaQuery("(max-width: 966px)");
 
     return (
         <Flex

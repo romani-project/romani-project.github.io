@@ -8,7 +8,7 @@ const bkaLink = 'https://www.bundeskanzleramt.gv.at/themen/volksgruppen.html';
 export function Footer() {
     const {t, i18n} = useTranslation();
     const bkaIcon = i18n.language.startsWith('de') ? bka_de : bka_en;
-    const [isMobile] = useMediaQuery("(max-width: 750px)");
+    const [isMobile] = useMediaQuery("(max-width: 966px)");
     const linkStyle = {
         fontSize: isMobile ? "12px" : "inherit"
     };

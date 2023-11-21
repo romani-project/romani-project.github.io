@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 const LanguageToggle = () => {
     const { i18n } = useTranslation(); // Corrected this line
     const [activeLanguage, setActiveLanguage] = useState(i18n.language);
-    const [isMobile] = useMediaQuery("(max-width: 750px)");
+    const [isMobile] = useMediaQuery("(max-width: 966px)");
 
     const toggleLanguage = () => {
         const newLanguage = activeLanguage === 'de' ? 'en' : 'de';

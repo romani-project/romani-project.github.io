@@ -8,7 +8,7 @@ import {
 } from '@chakra-ui/react';
 
 export const CustomAccordion = ({title, children}) => {
-    const [isMobile] = useMediaQuery("(max-width: 750px)");
+    const [isMobile] = useMediaQuery("(max-width: 1200px)");
 
 
     return (
@@ -28,7 +28,6 @@ export const CustomAccordion = ({title, children}) => {
                     <AccordionIcon
                         fontSize="var(--accordion-icon-size)"
                         marginRight={isMobile ? "var(--accordion-icon-margin-right-mobile)" : "var(--accordion-icon-margin-right)"}
-
                     />
                 </AccordionButton>
                 {children}

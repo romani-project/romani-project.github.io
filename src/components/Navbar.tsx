@@ -4,21 +4,20 @@ import {Link, useMediaQuery} from '@chakra-ui/react';
 
 export function Navbar() {
     const {t} = useTranslation();
-    const [isMobile] = useMediaQuery("(max-width: 750px)");
 
     const linkStyles = {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'start',
-        fontSize: isMobile ? '16px' : '20px',
-        paddingLeft: isMobile ? 'var(--content-margin-left-mobile)' : '20px',
+        fontSize: '20px',
+        paddingLeft: '20px',
         borderBottom: '1px solid black',
         transition: 'background 0.3s ease',
-        height: isMobile ? '45px' : '60px',
-        minHeight: isMobile ? '45px' : '60px'
+        height: '60px',
+        minHeight: '60px'
     };
 
-    const NavItem = ({to, children, sx={}}) => (
+    const NavItem = ({to, children, sx = {}}) => (
         <Link as={NavLink} to={to} end sx={{...linkStyles, ...sx}}>
             {children}
         </Link>
@@ -29,11 +28,11 @@ export function Navbar() {
             <NavItem
                 to="/archive"
                 sx={{
-                    fontSize: isMobile ? '50px' : '60px',
-                    height: isMobile ? '100px' : '160px',
-                    minHeight: isMobile ? '100px' : '160px',
+                    fontSize: '60px',
+                    height: '160px',
+                    minHeight: '160px',
                     alignItems: 'flex-end',
-                    paddingBottom: isMobile ? '10px' : '20px'
+                    paddingBottom: '20px'
                 }}
             >
                 {t('archive')}
