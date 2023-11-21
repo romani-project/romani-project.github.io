@@ -10,7 +10,10 @@ export const EntryTextDisplay = () => {
             maxWidth="1200px" // max-width
             marginX={isMobile ? 10: 125}
         >
-            <Text>{t('entryText')}</Text>
+            <Text
+            >
+                {t('entryText')}
+            </Text>
         </Box>
     );
 };

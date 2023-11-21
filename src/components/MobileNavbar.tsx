@@ -2,7 +2,7 @@ import React from 'react';
 import { Menu, MenuButton, MenuList, MenuItem, IconButton } from '@chakra-ui/react';
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router-dom';
-import burger from '../assets/burger-menu.svg'; // Replace with your actual image path
+import burger from '../assets/burger-menu.svg';
 
 export function MobileNavbar() {
     const { t } = useTranslation();
@@ -33,7 +33,7 @@ export function MobileNavbar() {
                 boxShadow="none"
                 as={IconButton}
                 aria-label={t('options')}
-                icon={<img src={burger} width="40x" height="40px" alt="Menu" />}
+                icon={<img src={burger} width="25" height="25" alt="Menu" />}
                 variant="unstyled"
                 size="lg"
                 display={{ sm: 'flex', md: 'none' }} // Only show on small screens

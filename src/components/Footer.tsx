@@ -10,8 +10,7 @@ export function Footer() {
     const bkaIcon = i18n.language.startsWith('de') ? bka_de : bka_en;
     const [isMobile] = useMediaQuery("(max-width: 750px)");
     const linkStyle = {
-        fontSize: isMobile ? "12px" : "inherit", // Use "10px" font size on mobile
-        // Other styles can be added here
+        fontSize: isMobile ? "12px" : "inherit"
     };
 
     return (

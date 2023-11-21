@@ -1,5 +1,5 @@
-import { Box, Image } from '@chakra-ui/react';
-import imageSrc from '../assets/entry_02.jpg'; // Replace with your actual image path
+import {Image} from '@chakra-ui/react';
+import imageSrc from '../assets/Archiv_02.jpg';
 
 export const EntryImageDisplay = () => {
     return (
@@ -9,6 +9,7 @@ export const EntryImageDisplay = () => {
                 src={imageSrc}
                 alt="Description"
                 maxHeight={'100%'}
+                minHeight={'100%'}
             />
     );
 };

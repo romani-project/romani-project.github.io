@@ -28,11 +28,16 @@ function AppWrapper() {
 
 function App() {
     const isMobileDevice = useMediaQuery({ query: '(max-width: 768px)' });
-    const location = useLocation(); // Now useLocation is within Router context
+    const location = useLocation();
     const showNavbar = location.pathname !== "/" && !isMobileDevice;
 
     return (
-        <Container maxW="container.xl" p={0} h="100vh" display="flex" flexDirection="column">
+        <Container
+            maxW="container.xl"
+            p={0} h="100vh"
+            display="flex"
+            flexDirection="column"
+        >
             <LanguageToggle/>
             {isMobileDevice ? <MobileHeader/> : <Header/>}
             <Flex overflow="hidden">
