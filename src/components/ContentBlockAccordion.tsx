@@ -121,7 +121,10 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                     >
                         {props.Title}
                     </Text>
-                    <AccordionIcon fontSize="60px"/>
+                    <AccordionIcon
+                        fontSize="var(--accordion-icon-size)"
+                        marginRight={isMobile ? "var(--accordion-icon-margin-right-mobile)" : "var(--accordion-icon-margin-right)"}
+                    />
                 </Flex>
                 <Box my={2} >
                     <Text
