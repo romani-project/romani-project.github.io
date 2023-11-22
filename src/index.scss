@@ -43,3 +43,21 @@ a:hover {
 
 }
 
+
+
+// Path: ImageViewer custom css TODO: Improve
+.custom-dots li button:before {
+  font-size: 12px; // size of the dots
+  color: rgba(27, 104, 210, 0.9); // color of the dots using the same blue color as the text border
+}
+
+.custom-dots li.slick-active button:before {
+  color: rgba(27, 104, 210, 1); // color of the active dot
+}
+
+// Style the position of the dots container
+.container-dots {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+}

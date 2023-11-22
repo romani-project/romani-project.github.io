@@ -15,8 +15,9 @@ export const Header = () => {
             height="40px"
         >
             {/* Left Box for Logo */}
+            <Link as={RouterLink} to="">
+
             <Box>
-                <Link as={RouterLink} to="">
                     <Image
                         src={Logo}
                         alt="Icon"
@@ -24,8 +25,9 @@ export const Header = () => {
                         width="128px"
                         height="auto"
                     />
-                </Link>
             </Box>
+            </Link>
+
             <Link as={RouterLink} to="/archive">
 
             <Box flex="1" textAlign="center">
