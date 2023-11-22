@@ -24,6 +24,7 @@ export const HomePage = () => {
                 {t('landingPageIntro')}
             </Text>
             <Text
+                fontFamily={'Mediamoure'}
                 marginLeft={isMobile ? 10 : 40}
                 marginRight={isMobile ? 10 : 40}
                 fontSize={22}
@@ -73,6 +74,17 @@ export const HomePage = () => {
             >
                 {t('landingPageText2')}
             </Text>
+            <Text
+                fontFamily={'Mediamoure'}
+                maxWidth={1600}
+                marginY={0}
+                fontSize={isMobile ? 15 : 30}
+                marginTop={isMobile ? 30 : 45}
+                marginLeft={isMobile ? 10 : 40}
+                marginRight={isMobile ? 10 : 40}
+            >
+                {t('landingPageMediamouere')}
+            </Text>
             <Box
                 marginTop={isMobile ? 40 : 75}
                 padding={isMobile ? 10 : 100}
@@ -86,9 +98,10 @@ export const HomePage = () => {
                 />
             </Box>
             <Text
+                fontFamily={'Mediamoure'}
                 maxWidth={1600}
                 marginY={0}
-                fontSize={isMobile ? 15 : 22}
+                fontSize={isMobile ? 15 : 30}
                 marginTop={isMobile ? 40 : 75}
                 marginLeft={isMobile ? 10 : 40}
                 marginRight={isMobile ? 10 : 40}

@@ -81,7 +81,7 @@ export const DialectBoxes = () => {
                             boxShadow="base"
                         >
                             <Text
-                                fontSize={isMobile ? "2xl" : "4xl"}
+                                fontSize={isMobile ? "40" : "35"}
                                 color="white"
                                 fontWeight="bold"
                                 textAlign="center"
@@ -101,7 +101,7 @@ export const DialectBoxes = () => {
                     </VStack>
                 ))}
             </Flex>
-            # TODO: Remove duplicate code (!)
+            {/*# TODO: Remove duplicate code (!)*/}
             <Flex
                 direction={isMobile ? "column" : "row"}
                 justify="space-between"
@@ -133,7 +133,7 @@ export const DialectBoxes = () => {
                             boxShadow="base"
                         >
                             <Text
-                                fontSize={isMobile ? "2xl" : "4xl"}
+                                fontSize={isMobile ? "40" : "35"}
                                 color="white"
                                 fontWeight="bold"
                                 textAlign="center"

@@ -41,9 +41,9 @@ export const EntryImageDisplay = () => {
             {/* Slider component with settings */}
             <Slider {...settings}>
                 {/* Each image passed to Slide component */}
-                <Slide imageSrc={imageSrc1} />
                 <Slide imageSrc={imageSrc2} />
                 <Slide imageSrc={imageSrc3} />
+                <Slide imageSrc={imageSrc1} />
             </Slider>
         </Box>
     );

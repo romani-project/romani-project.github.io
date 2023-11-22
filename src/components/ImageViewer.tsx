@@ -43,7 +43,7 @@ const Slide = ({ imageSrc }) => {
                     src={Logo}
                     alt="romani [project] Logo"
                     opacity={0.6}
-                    boxSize={isMobile ? '450px' : '800px'}
+                    boxSize={isMobile ? '500px' : '1500px'}
                 />
             </Box>
         </Box>
