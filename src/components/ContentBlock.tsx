@@ -12,7 +12,7 @@ export const ContentBlock = ({headerContent: title, textContent: info, downloadL
             alignItems={isMobile ? 'left' : "center"}
             justifyContent='space-between'
             paddingRight={isMobile ? "15px" : "80px"}
-            borderTop='solid black 1px'
+            borderBottom='solid black 1px'
             paddingBottom={13}
             wrap="wrap"
         >

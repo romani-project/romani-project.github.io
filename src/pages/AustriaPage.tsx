@@ -37,14 +37,16 @@ export const AustriaPage = () => {
                 {t('austriaText')}
             </Text>
 
-            {data && data.map((item, index) => (
-                <ContentBlock
-                    key={index}
-                    headerContent={item.TextTitle}
-                    textContent={item.TextDescription}
-                    downloadLink={item.pdfUrl}
-                />
-            ))}
+            <Box borderTop={"1px solid black"}>
+                {data && data.map((item, index) => (
+                    <ContentBlock
+                        key={index}
+                        headerContent={item.TextTitle}
+                        textContent={item.TextDescription}
+                        downloadLink={item.pdfUrl}
+                    />
+                ))}
+            </Box>
         </Box>
     );
 };

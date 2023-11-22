@@ -14,7 +14,7 @@ export const CustomAccordion = ({title, children}) => {
     return (
         <Accordion allowToggle width="100%">
             <AccordionItem>
-                <AccordionButton as={Flex} direction="row" borderTop="1px solid black" width="100%">
+                <AccordionButton as={Flex} direction="row" borderBottom="1px solid black" width="100%">
                     <Box flex="1" textAlign="left" marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}>
                         <Text
                             marginY={0}

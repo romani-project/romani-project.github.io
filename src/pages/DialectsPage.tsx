@@ -35,9 +35,11 @@ export const DialectsPage = () => {
             >
                 {t('dialectsText')}
             </Text>
-            {data && (data.map((datum) => (
-                <Dialect dialect={datum}/>
-            )))}
+            <Box borderTop={'1px solid black'}>
+                {data && (data.map((datum) => (
+                    <Dialect dialect={datum}/>
+                )))}
+            </Box>
         </Box>
     );
 };

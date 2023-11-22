@@ -63,7 +63,7 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                 direction="row"
                 alignItems="center"
                 justifyContent="space-between"
-                borderTop="1px solid black"
+                borderBottom="1px solid black"
                 width="100%"
             >
                 <Box flex="1">

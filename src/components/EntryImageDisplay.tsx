@@ -25,7 +25,6 @@ const Slide = ({ imageSrc }) => {
 };
 
 export const EntryImageDisplay = () => {
-    // Slider settings, consistent with ImageViewer
     const settings = {
         dots: true,
         infinite: true,

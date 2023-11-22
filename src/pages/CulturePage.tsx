@@ -33,15 +33,15 @@ export const CulturePage = () => {
             >
                 {t('cultureText')}
             </Text>
-            {data && data.map((item) => (
-                <ContentBlockAccordion
-                    Title={item.Title}
-                    Info={item.Info}
-                    PdfData={item.PdfData} // Empty object signifies no PDFs
-                />
-            ))}
-
-
+            <Box borderTop={"1px solid black"}>
+                {data && data.map((item) => (
+                    <ContentBlockAccordion
+                        Title={item.Title}
+                        Info={item.Info}
+                        PdfData={item.PdfData} // Empty object signifies no PDFs
+                    />
+                ))}
+            </Box>
         </Box>
     );
 };

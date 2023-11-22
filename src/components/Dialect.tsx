@@ -5,7 +5,7 @@ import pdfLinkIcon from "../assets/RP_Icon_PDF-Blau.svg";
 import {useTranslation} from "react-i18next";
 
 
-export const Dialect = ({dialect}): IDialect => {
+    export const Dialect = ({dialect}): IDialect => {
     const {t} = useTranslation();
     const [isMobile] = useMediaQuery("(max-width: 1250px)"); //TODO: HACK?
 
