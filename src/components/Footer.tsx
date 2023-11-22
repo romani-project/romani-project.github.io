@@ -53,13 +53,6 @@ export function Footer() {
                 >
                     {t('imprint')}
                 </Link>
-                <Link
-                    as={RouterLink}
-                    to="/hi"
-                    sx={linkStyle}
-                >
-                    {t('privacyPolicy')}
-                </Link>
             </HStack>
         </Box>
     );

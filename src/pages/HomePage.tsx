@@ -19,11 +19,13 @@ export const HomePage = () => {
                 fontSize={isMobile ? 15 : 40}
                 marginTop={isMobile ? 40 : 75}
                 marginLeft={isMobile ? 10 : 40}
+                marginRight={isMobile ? 10 : 40}
             >
                 {t('landingPageIntro')}
             </Text>
             <Text
                 marginLeft={isMobile ? 10 : 40}
+                marginRight={isMobile ? 10 : 40}
                 fontSize={22}
                 marginTop={isMobile ? 40 : 75}
             >
@@ -36,6 +38,7 @@ export const HomePage = () => {
                 fontSize={isMobile ? 15 : 40}
                 marginTop={isMobile ? 40 : 75}
                 marginLeft={isMobile ? 10 : 40}
+                marginRight={isMobile ? 10 : 40}
             >
                 {t('landingPageExplanation')}
             </Text>
@@ -55,6 +58,7 @@ export const HomePage = () => {
                 fontSize={isMobile ? 15 : 40}
                 marginTop={isMobile ? 30 : 45}
                 marginLeft={isMobile ? 10 : 40}
+                marginRight={isMobile ? 10 : 40}
             >
                 {t('landingPageText')}
             </Text>
@@ -65,6 +69,7 @@ export const HomePage = () => {
                 fontSize={isMobile ? 15 : 40}
                 marginTop={isMobile ? 30 : 45}
                 marginLeft={isMobile ? 10 : 40}
+                marginRight={isMobile ? 10 : 40}
             >
                 {t('landingPageText2')}
             </Text>
@@ -86,7 +91,8 @@ export const HomePage = () => {
                 fontSize={isMobile ? 15 : 22}
                 marginTop={isMobile ? 40 : 75}
                 marginLeft={isMobile ? 10 : 40}
-                >
+                marginRight={isMobile ? 10 : 40}
+            >
                 Team – [romani] projects
             </Text>
 
@@ -95,7 +101,9 @@ export const HomePage = () => {
                 marginY={0}
                 fontSize={isMobile ? 10 : 20}
                 marginTop={isMobile ? 10 : 35}
-                marginLeft={isMobile ? 10 : 40}>
+                marginLeft={isMobile ? 10 : 40}
+                marginRight={isMobile ? 10 : 40}
+            >
                 Gerd AMBROSCH 🞵 Živa ANTAUER 🞵 Marton BALO 🞵 Irmela BAJRAMOVSKA 🞵 Samanta BARANJA 🞵 Zuzana BODNAROVA 🞵 Petra CECH 🞵 Olga CHASHCHIKINA 🞵 Patrik ČONKA 🞵 Katharina DEMAN (MARTENS) 🞵 Valentin EDELSBRUNNER 🞵 Barka EMINI 🞵 Christiane FENNESZ-JUHASZ 🞵 Ivana FERENCOVA 🞵 Martin FRIPPERTINGER 🞵 Emmerich GÄRTNER-HORVATH 🞵 Ursula GLÄSER 🞵 Andreas GSTETTNER 🞵 Alexander GUSAK 🞵 Dieter HALWACHS 🞵 Mozes HEINSCHINK 🞵 Erika HORVATH 🞵 Marton HORVATH 🞵 Anton HORVATH 🞵 Susanne HORVATH 🞵 Ludwig HORVATH 🞵 Annemarie HUBER 🞵 Carl-Heinz HUBER 🞵 Amela ISMAILI 🞵 Jelena JOVANOVIĆ 🞵 Krystyna KONOVALOVA 🞵Astrid KURY 🞵 Goran LAKATUŠ 🞵 Kerieva MCCORMICK 🞵 Metodi METODIJEV 🞵 Ulrike PAWLATA 🞵 Luzia PLANSKY 🞵 Cornelia PURR 🞵 Ursula RAUCH 🞵 Daphne REITINGER 🞵 Astrid SABAINI (RADER) 🞵 Rene SARKÖZY 🞵 Bernhard SCHEUCHER 🞵 Dieter SCHICKER 🞵 Linda SCHNEIDER 🞵 Barbara SCHRAMMEL 🞵 Tobias SCHRANK 🞵 Adi SINANI 🞵 Elvira SKENDEROVSKA 🞵 Karl SORNIG 🞵 Erich STAMBERGER  🞵 Petra STEINKELLNER 🞵 Marco STOLFO 🞵 Lev TCHERENKOV 🞵 Michael TEICHMANN 🞵 Anton TENSER 🞵 Barbara TIEFENBACHER 🞵 Chiara TRIBULATO 🞵 Alfred WALZ 🞵 Christine WASSERMANN 🞵 Hildegard WEIDACHER-GRUBER 🞵 Cornelia WIEDENHOFER 🞵  Jakob WIEDNER 🞵 Marcus WIESNER 🞵 Anna WINDISCH 🞵 Michael WOGG 🞵 Mihaela ZATREANU.
             </Text>
 
