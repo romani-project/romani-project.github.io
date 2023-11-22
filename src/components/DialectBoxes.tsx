@@ -1,39 +1,48 @@
 import {VStack, Box, Flex, Text, useMediaQuery} from "@chakra-ui/react";
+
+// Images are imported and will be used as background images for the boxes
+import img_arlije from "../assets/Landingpage_Arlije.jpg";
+import img_burgenland from "../assets/Landingpage_Burgenland_Romani.jpg";
+import img_gurbet from "../assets/Landingpage_Gurbet.jpg";
+import img_kalders from "../assets/Landingpage_Kalderas.jpg";
+import img_lovara from "../assets/Landingpage_Lovara.jpg";
+import img_servika from "../assets/Landingpage_Servika.jpg";
+
 export const DialectBoxes = () => {
     const [isMobile] = useMediaQuery("(max-width: 966px)");
 
     const boxesData = [
         {
-            bgColor: "#E15A65",
+            image: img_arlije,
             title: "Arlije",
             description: "Northern Greece, Macedonia, Kosovo Southern Serbia / worldwide"
         },
         {
-            bgColor: "#CF3030",
+            image: img_burgenland,
             title: "Burgendland Romani",
             description: "Burgenland / East Austrian Cities"
         },
         {
-            bgColor: "#EE7226",
+            image: img_gurbet,
             title: "Gurbet",
             description: "Macedonia, Montenegro, Croatia, Central Serbia, Vojvodina / worldwide"
         },
-        // Add additional box data here
+        // Additional boxes can be added here
     ];
 
     const boxesData2 = [
         {
-            bgColor: "#FAB72D",
+            image: img_kalders,
             title: "Kalderaš",
             description: "Romania, Russia, Central Serbia / worldwide"
         },
         {
-            bgColor: "#BEB98B",
+            image: img_lovara,
             title: "Lovara",
             description: "Hungary, Poland, Russia, Slovakia / worldwide"
         },
         {
-            bgColor: "#80B0B7",
+            image: img_servika,
             title: "Servika",
             description: "Slovakia, Czech Republic, Western Ukraine / Europe"
         }
@@ -56,11 +65,15 @@ export const DialectBoxes = () => {
                         minHeight="200px"
                         alignItems="flex-start"
                         m="10px"
+                        spacing="4"
                     >
                         <Box
                             w="100%"
                             h={isMobile ? "200px" : "300px"}
-                            bg={box.bgColor}
+                            backgroundImage={`url(${box.image})`}
+                            backgroundPosition="center"
+                            backgroundRepeat="no-repeat"
+                            backgroundSize="cover"
                             display="flex"
                             justifyContent="center"
                             alignItems="center"
@@ -68,24 +81,27 @@ export const DialectBoxes = () => {
                             boxShadow="base"
                         >
                             <Text
-                                fontSize={isMobile ? 50 : 65}
-                                color="black"
-                                textAlign={"center"}
+                                fontSize={isMobile ? "2xl" : "4xl"}
+                                color="white"
+                                fontWeight="bold"
+                                textAlign="center"
+                                style={{textShadow: '2px 2px 4px rgba(0,0,0,0.5)'}}
                             >
                                 {box.title}
                             </Text>
                         </Box>
                         <Text
                             fontSize="md"
+                            color="gray.600"
                             textAlign="left"
                             w="100%"
-                            marginY={0}
                         >
                             {box.description}
                         </Text>
                     </VStack>
                 ))}
             </Flex>
+            # TODO: Remove duplicate code (!)
             <Flex
                 direction={isMobile ? "column" : "row"}
                 justify="space-between"
@@ -101,11 +117,15 @@ export const DialectBoxes = () => {
                         minHeight="200px"
                         alignItems="flex-start"
                         m="10px"
+                        spacing="4"
                     >
                         <Box
                             w="100%"
                             h={isMobile ? "200px" : "300px"}
-                            bg={box.bgColor}
+                            backgroundImage={`url(${box.image})`}
+                            backgroundPosition="center"
+                            backgroundRepeat="no-repeat"
+                            backgroundSize="cover"
                             display="flex"
                             justifyContent="center"
                             alignItems="center"
@@ -113,18 +133,20 @@ export const DialectBoxes = () => {
                             boxShadow="base"
                         >
                             <Text
-                                fontSize={isMobile ? 50 : 65}
-                                color="black"
-                                textAlign={"center"}
+                                fontSize={isMobile ? "2xl" : "4xl"}
+                                color="white"
+                                fontWeight="bold"
+                                textAlign="center"
+                                style={{textShadow: '2px 2px 4px rgba(0,0,0,0.5)'}}
                             >
                                 {box.title}
                             </Text>
                         </Box>
                         <Text
                             fontSize="md"
+                            color="gray.600"
                             textAlign="left"
                             w="100%"
-                            marginY={0}
                         >
                             {box.description}
                         </Text>
