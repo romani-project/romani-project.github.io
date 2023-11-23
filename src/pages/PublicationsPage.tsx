@@ -33,42 +33,42 @@ export const PublicationsPage = () => {
             >
                 {t('publicationText')}
             </Text>
+            <Box borderBottom={"1px solid black"}>
+                {data && (
+                    <Publications
+                        title="Text volumes"
+                        books={data[0]}
+                    />
+                )}
 
-            {data && (
-                <Publications
-                    title="Text volumes"
-                    books={data[0]}
-                />
-            )}
+                {data && (
+                    <Publications
+                        title="Books"
+                        books={data[1]}
+                    />
+                )}
 
-            {data && (
-                <Publications
-                    title="Books"
-                    books={data[1]}
-                />
-            )}
+                {data && (
+                    <Publications
+                        title="Papers"
+                        books={data[2]}
+                    />
+                )}
 
-            {data && (
-                <Publications
-                    title="Papers"
-                    books={data[2]}
-                />
-            )}
+                {data && (
+                    <Publications
+                        title="Working Papers"
+                        books={data[3]}
+                    />
+                )}
 
-            {data && (
-                <Publications
-                    title="Working Papers"
-                    books={data[3]}
-                />
-            )}
-
-            {data && (
-                <Publications
-                    title="University Publications"
-                    books={data[4]}
-                />
-            )}
-
+                {data && (
+                    <Publications
+                        title="University Publications"
+                        books={data[4]}
+                    />
+                )}
+            </Box>
         </Box>
     );
 };

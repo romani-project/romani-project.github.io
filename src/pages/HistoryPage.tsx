@@ -29,17 +29,18 @@ export const HistoryPage = () => {
                 marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
                 maxWidth="900" paddingRight="40px"
                 paddingBottom={isMobile ? 'var(--page-padding-bottom-mobile)' : 'var(--page-padding-bottom)'}
-                >
+            >
                 {t('historyText')}
             </Text>
-
-            {data && data.map((item) => (
-                <ContentBlockAccordion
-                    Title={item.Title}
-                    Info={item.Info}
-                    PdfData={item.PdfData} // Empty object signifies no PDFs
-                />
-            ))}
+            <Box borderBottom={"1px solid black"}>
+                {data && data.map((item) => (
+                    <ContentBlockAccordion
+                        Title={item.Title}
+                        Info={item.Info}
+                        PdfData={item.PdfData} // Empty object signifies no PDFs
+                    />
+                ))}
+            </Box>
 
         </Box>
     );

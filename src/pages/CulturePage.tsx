@@ -33,7 +33,7 @@ export const CulturePage = () => {
             >
                 {t('cultureText')}
             </Text>
-            <Box borderTop={"1px solid black"}>
+            <Box borderBottom={"1px solid black"}>
                 {data && data.map((item) => (
                     <ContentBlockAccordion
                         Title={item.Title}
