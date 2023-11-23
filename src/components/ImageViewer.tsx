@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Image, useMediaQuery } from '@chakra-ui/react';
+import {Box, Image, useMediaQuery} from '@chakra-ui/react';
 import Slider from 'react-slick';
 
 import Logo from '../assets/RP_Logo.svg';
@@ -12,8 +12,23 @@ import imageSrc2 from '../assets/Landingpage_02.jpg';
 import imageSrc3 from '../assets/Landingpage_03.jpg';
 
 // Slide component that includes the background image and the logo overlay
-const Slide = ({ imageSrc }) => {
+const Slide = ({imageSrc}) => {
     const [isMobile] = useMediaQuery("(max-width: 966px)");
+
+    const maskStyle = {
+        mask: `url(${Logo}) no-repeat center / contain`,
+        WebkitMask: `url(${Logo}) no-repeat center / contain`,
+        maskSize: isMobile ? '500px' : '1500px',
+        WebkitMaskSize: isMobile ? '500px' : '1500px',
+        WebkitFilter: 'contrast(160%)',
+        width: '100%',
+        height: '100%',
+        backgroundSize: 'cover',
+        backgroundRepeat: 'no-repeat',
+        backgroundPosition: 'center',
+        backgroundImage: `url(${imageSrc})`
+    };
+
 
     return (
         <Box position="relative" height="100vh" overflow="hidden">
@@ -28,23 +43,21 @@ const Slide = ({ imageSrc }) => {
                 right="0"
                 bottom="0"
             />
-            <Box
-                position="absolute"
-                top="35%"
-                left="50%"
-                transform="translate(-50%, -50%)"
-                width="100%"
-                height="100%"
-                display="flex"
-                alignItems="center"
-                justifyContent="center"
-            >
-                <Image
-                    src={Logo}
-                    alt="romani [project] Logo"
-                    opacity={0.6}
-                    boxSize={isMobile ? '500px' : '1500px'}
-                />
+                <Box
+                    position="absolute"
+                    top="35%"
+                    left="50%"
+                    transform="translate(-50%, -50%)"
+                    width="100%"
+                    height="100%"
+                    display="flex"
+                    alignItems="center"
+                    justifyContent="center"
+                >
+                    <Image
+                        alt="romani [project] Logo"
+                        style={maskStyle}
+                    />
             </Box>
         </Box>
     );
@@ -66,7 +79,7 @@ export const ImageViewer = () => {
                 }}
                 className="container-dots"
             >
-                <ul style={{ margin: '0px' }}> {dots} </ul>
+                <ul style={{margin: '0px'}}> {dots} </ul>
             </Box>
         ),
         dotsClass: 'slick-dots custom-dots',
@@ -75,9 +88,9 @@ export const ImageViewer = () => {
     return (
         <Box position="relative" width="100vw" height="100vh" overflow="hidden">
             <Slider {...settings}>
-                <Slide imageSrc={imageSrc1} />
-                <Slide imageSrc={imageSrc2} />
-                <Slide imageSrc={imageSrc3} />
+                <Slide imageSrc={imageSrc1}/>
+                <Slide imageSrc={imageSrc2}/>
+                <Slide imageSrc={imageSrc3}/>
             </Slider>
         </Box>
     );
