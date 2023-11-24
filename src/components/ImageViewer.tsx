@@ -19,7 +19,7 @@ const Slide = ({imageSrc}) => {
         mask: `url(${Logo}) no-repeat center / contain`,
         WebkitMask: `url(${Logo}) no-repeat center / contain`,
         maskSize: isMobile ? '500px' : '1500px',
-        WebkitMaskSize: isMobile ? '500px' : '1500px',
+        WebkitMaskSize: isMobile ? '400px' : '1200px',
         WebkitFilter: 'contrast(160%)',
         width: '100%',
         height: '100%',
