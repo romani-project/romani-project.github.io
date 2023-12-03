@@ -15,10 +15,12 @@ export const useStrapiDataWithQuery = (query: Query, extractor: ExtractorFunctio
             setIsLoading(true);
             try {
                 const url = `${StrapiConsts.Url}/${StrapiConsts.Api}/${query}`;
+                console.log(url);
                 const response = await getRequest(url);
                 const extractedData = response.data.map(extractor);
                 setData(extractedData);
             } catch (error) {
+                console.log(error)
                 setError(error);
             } finally {
                 setIsLoading(false);
