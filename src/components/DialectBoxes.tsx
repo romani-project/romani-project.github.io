@@ -1,50 +1,50 @@
 import {VStack, Box, Flex, Text, useMediaQuery} from "@chakra-ui/react";
 
-// Images are imported and will be used as background images for the boxes
 import img_arlije from "../assets/Landingpage_Arlije.jpg";
 import img_burgenland from "../assets/Landingpage_Burgenland_Romani.jpg";
 import img_gurbet from "../assets/Landingpage_Gurbet.jpg";
 import img_kalders from "../assets/Landingpage_Kalderas.jpg";
 import img_lovara from "../assets/Landingpage_Lovara.jpg";
 import img_servika from "../assets/Landingpage_Servika.jpg";
+import {useTranslation} from "react-i18next";
 
 export const DialectBoxes = () => {
     const [isMobile] = useMediaQuery("(max-width: 966px)");
+    const {t} = useTranslation();
 
     const boxesData = [
         {
             image: img_arlije,
             title: "Arlije",
-            description: "Northern Greece, Macedonia, Kosovo Southern Serbia / worldwide"
+            description: t('lpArlije')
         },
         {
             image: img_burgenland,
             title: "Burgendland Romani",
-            description: "Burgenland / East Austrian Cities"
+            description: t('lpBurgenlandRomani')
         },
         {
             image: img_gurbet,
             title: "Gurbet",
-            description: "Macedonia, Montenegro, Croatia, Central Serbia, Vojvodina / worldwide"
+            description: t('lpGurbet')
         },
-        // Additional boxes can be added here
     ];
 
     const boxesData2 = [
         {
             image: img_kalders,
             title: "Kalderaš",
-            description: "Romania, Russia, Central Serbia / worldwide"
+            description: t('lpKalders')
         },
         {
             image: img_lovara,
             title: "Lovara",
-            description: "Hungary, Poland, Russia, Slovakia / worldwide"
+            description: t('lpLovara')
         },
         {
             image: img_servika,
             title: "Servika",
-            description: "Slovakia, Czech Republic, Western Ukraine / Europe"
+            description: t('lpServika')
         }
     ];
 
@@ -82,8 +82,6 @@ export const DialectBoxes = () => {
                         >
                             <Text
                                 fontSize={isMobile ? "40" : "35"}
-                                color="white"
-                                fontWeight="bold"
                                 textAlign="center"
                                 style={{textShadow: '2px 2px 4px rgba(0,0,0,0.5)'}}
                             >
@@ -134,8 +132,6 @@ export const DialectBoxes = () => {
                         >
                             <Text
                                 fontSize={isMobile ? "40" : "35"}
-                                color="white"
-                                fontWeight="bold"
                                 textAlign="center"
                                 style={{textShadow: '2px 2px 4px rgba(0,0,0,0.5)'}}
                             >

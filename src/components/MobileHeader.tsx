@@ -5,7 +5,6 @@ import {useTranslation} from "react-i18next";
 import {MobileNavbar} from "./MobileNavbar.tsx";
 
 export const MobileHeader = () => {
-    const {t} = useTranslation();
 
     return (
         <Flex
