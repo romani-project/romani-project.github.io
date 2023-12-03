@@ -49,5 +49,10 @@
   "lpGurbet": "Mazedonien, Montenegro, Kroatien, Zentral Serbien, Vojvodina / weltweit",
   "lpKalders": "Rumänien, Russland, Zentral Serbien / weltweit",
   "lpLovara": "Ungarn, Polen, Russland, Slowakei / weltweit",
-  "lpServika": "Slowakei, Tschechien, West Ukraine / Europa"
+  "lpServika": "Slowakei, Tschechien, West Ukraine / Europa",
+  "pubText": "Textbände",
+  "pubBooks": "Bücher",
+  "pubPapers": "Aufsätze",
+  "pubWorkingPapers": "Arbeitsberichte",
+  "pubPublications": "Hochschulschriften"
 }

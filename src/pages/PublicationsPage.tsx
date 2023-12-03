@@ -36,35 +36,35 @@ export const PublicationsPage = () => {
             <Box borderBottom={"1px solid black"}>
                 {data && (
                     <Publications
-                        title="Text volumes"
+                        title={t('pubText')}
                         books={data[0]}
                     />
                 )}
 
                 {data && (
                     <Publications
-                        title="Books"
+                        title={t('pubBooks')}
                         books={data[1]}
                     />
                 )}
 
                 {data && (
                     <Publications
-                        title="Papers"
+                        title={t('pubPapers')}
                         books={data[2]}
                     />
                 )}
 
                 {data && (
                     <Publications
-                        title="Working Papers"
+                        title={t('pubWorkingPapers')}
                         books={data[3]}
                     />
                 )}
 
                 {data && (
                     <Publications
-                        title="University Publications"
+                        title={t('pubPublications')}
                         books={data[4]}
                     />
                 )}
