@@ -18,10 +18,11 @@ export const MobileHeader = () => {
             <Link as={RouterLink} to="">
                 <Image
                     src={Logo}
+                    marginTop={10}
                     alt="Icon"
-                    width="135px" // Example fixed width
-                    height="auto" // Maintain aspect ratio
-                    marginEnd="10px" // Optional: Adds space after the logo
+                    minWidth="128px"
+                    width="128px"
+                    height="auto"
                 />
             </Link>
             <MobileNavbar></MobileNavbar>
