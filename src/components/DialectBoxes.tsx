@@ -83,7 +83,6 @@ export const DialectBoxes = () => {
                             <Text
                                 fontSize={isMobile ? "40" : "35"}
                                 textAlign="center"
-                                style={{textShadow: '2px 2px 4px rgba(0,0,0,0.5)'}}
                             >
                                 {box.title}
                             </Text>
@@ -133,7 +132,6 @@ export const DialectBoxes = () => {
                             <Text
                                 fontSize={isMobile ? "40" : "35"}
                                 textAlign="center"
-                                style={{textShadow: '2px 2px 4px rgba(0,0,0,0.5)'}}
                             >
                                 {box.title}
                             </Text>
