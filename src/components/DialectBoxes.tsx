@@ -20,7 +20,7 @@ export const DialectBoxes = () => {
         },
         {
             image: img_burgenland,
-            title: "Burgendland Romani",
+            title: "Roman",
             description: t('lpBurgenlandRomani')
         },
         {
