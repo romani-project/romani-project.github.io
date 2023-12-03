@@ -47,9 +47,9 @@ export const HomePage = () => {
                 padding={isMobile ? 10 : 100}
             >
                 <YouTubeEmbed
-                    title="Title of Illustration"
-                    videoId="dQw4w9WgXcQ"
-                    description={t('landingPageText')}
+                    title={t('lpLiloTitle')}
+                    videoId="19r-pL6ngjk"
+                    description={t('lpLiloText')}
                     fontColor={"var(--romani-blue)"}
                 />
             </Box>
@@ -74,13 +74,24 @@ export const HomePage = () => {
             >
                 {t('landingPageText2')}
             </Text>
+            <Text
+                fontFamily={'Mediamoure'}
+                maxWidth={1600}
+                marginY={0}
+                fontSize={isMobile ? 15 : 30}
+                marginTop={isMobile ? 30 : 45}
+                marginLeft={isMobile ? 10 : 40}
+                marginRight={isMobile ? 10 : 40}
+            >
+                {t('landingPageText3')}
+            </Text>
             <Box
                 marginTop={isMobile ? 40 : 75}
                 padding={isMobile ? 10 : 100}
                 bgColor={"var(--romani-blue)"}
             >
                 <YouTubeEmbed
-                    title="Interviews"
+                    title={t('lpFilmTitle')}
                     videoId="dQw4w9WgXcQ"
                     description={""}
                     fontColor={"white"}

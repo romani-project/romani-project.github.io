@@ -42,7 +42,8 @@
   "landingPageIntro": "The [romani] project - applied research in the public interest - documents Romani, the language of Europe's largest minority. It is mainly supported by the Austrian Federal Chancellery's National Minorities Programme.",
   "landingPageExplanation": "The [romani] project was initiated by Mozes F. Heinschink. As a member of the Viennese association Romano Centro, he established the contact between Emmerich Gärtner-Horvath – now chairman of the Ethnic Group's Advisory Council – and researchers of the Institute of Linguistics at the University of Graz.",
   "landingPageText": "The [romani] project began with the codification and didacticisation of Roman, as Burgenland Romani is also known. Roman has been present in the media and classrooms since 1999, and in 2011 it was declared an intangible cultural heritage of the Republic of Austria by UNESCO. The codification of Lovara Romani, which was initiated by the Viennese association Romano Centro, took place between 1996 and 1999.",
-  "landingPageText2": "International support, in particular from the European Union, the Open Society Foundation and the Council of Europe, made it possible to document the plurality of European Roma. The results include the Council of Europe's factsheets on Roma culture, history and language, the teaching materials developed as part of the EU QualiRom project and RomLex, a lexical database created with the participation of 16 young Rom*nija, which is now the world's most important source of Romani vocabulary.",
+  "landingPageText2": "International support, in particular from the European Union, the Open Society Foundation and the Council of Europe, made it possible to document the plurality of European Roma.",
+  "landingPageText3": "The results include the Council of Europe's factsheets on Roma culture, history and language, the teaching materials developed as part of the EU QualiRom project and RomLex, a lexical database created with the participation of 16 young Rom*nija, which is now the world's most important source of Romani vocabulary.",
   "landingPageDialects": "Documented Romani Dialects:",
   "lpArlije": "Northern Greece, North Macedonia, Kosovo Serbia / worldwide",
   "lpBurgendlandRomani": "Burgenland / East Austrian Cities",
@@ -54,5 +55,8 @@
   "pubBooks": "Books",
   "pubPapers": "Papers",
   "pubWorkingPapers": "Working Papers",
-  "pubPublications": "University Publications"
+  "pubPublications": "University Publications",
+  "lpFilmTitle": "Roma about Romani",
+  "lpLiloTitle": "Word journey: The lexicon as a road map",
+  "lpLiloText": "Words that Romani has in common with Indian languages (inc.) show its origins, while borrowings from Iranian (ira.), Armenian (arm.) and Byzantine Greek (grc.) show its route to Europe. All varieties of Romani also have some words from South Slavic (sla.) in common, which points to the Balkans as the place of arrival."
 }
