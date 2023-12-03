@@ -20,6 +20,7 @@ export const Header = () => {
             <Box>
                     <Image
                         src={Logo}
+                        marginTop={10}
                         alt="Icon"
                         minWidth="128px"
                         width="128px"
