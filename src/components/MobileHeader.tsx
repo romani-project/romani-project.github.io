@@ -1,7 +1,6 @@
-import {Flex, Image, Link, Text} from '@chakra-ui/react';
+import {Flex, Image, Link} from '@chakra-ui/react';
 import {Link as RouterLink} from "react-router-dom";
 import Logo from "../assets/RP_Logo.svg";
-import {useTranslation} from "react-i18next";
 import {MobileNavbar} from "./MobileNavbar.tsx";
 
 export const MobileHeader = () => {
