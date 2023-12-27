@@ -48,7 +48,7 @@ export const HomePage = () => {
             >
                 <YouTubeEmbed
                     title={t('lpLiloTitle')}
-                    videoId="19r-pL6ngjk"
+                    videoId={t('lpLiloTitleId')}
                     description={t('lpLiloText')}
                     fontColor={"var(--romani-blue)"}
                 />
@@ -92,7 +92,7 @@ export const HomePage = () => {
             >
                 <YouTubeEmbed
                     title={t('lpFilmTitle')}
-                    videoId="mTIU9DxYQqc"
+                    videoId={t('lpFilmTitleId')}
                     description={""}
                     fontColor={"white"}
                 />
