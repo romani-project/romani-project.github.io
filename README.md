@@ -1,27 +1,58 @@
-# React + TypeScript + Vite
+# Romani Project archive
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This repository builds the static website for
+[romani-project.org](https://romani-project.org). The visual React application
+is unchanged, but it no longer needs a database or application server.
 
-Currently, two official plugins are available:
+## Architecture
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Vite and React build the static site.
+- [`data/`](data/) contains the editable archive data as CSV tables.
+- `src/data/archiveData.json` is generated from those tables.
+- Large PDFs, audio, Word, and ZIP files are served from the versioned
+  `archive-v1` GitHub Release. Keeping roughly 1 GB of media out of the Pages
+  artifact avoids GitHub Pages' 1 GB site limit.
+- GitHub Actions publishes the media release and deploys `dist/` to GitHub
+  Pages.
 
-## Expanding the ESLint configuration
+There are no runtime API, Strapi, or database requests.
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+## Local development
 
-- Configure the top-level `parserOptions` property like this:
-
-```js
-   parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-   },
+```sh
+npm ci
+npm run dev
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+After editing archive CSV files:
+
+```sh
+npm run data:build
+npm run build
+```
+
+The build validates and regenerates the static data bundle before compiling
+the application.
+
+## Deployment
+
+Pushing `master` runs `.github/workflows/pages.yml`. In the repository's
+**Settings → Pages**, set **Source** to **GitHub Actions**.
+
+The first migration push also runs `.github/workflows/archive-assets.yml`.
+It creates the `archive-v1` release, downloads only missing files listed in
+`data/media_manifest.csv` from the legacy server, uploads them to GitHub, and
+verifies that all 276 assets exist.
+
+The repository includes `public/CNAME` for `romani-project.org`. Configure that
+custom domain in **Settings → Pages** and update DNS only after the Pages
+deployment and archive release both succeed.
+
+## Rollback
+
+The exact pre-migration application is preserved by:
+
+- commit `452365f` (`Mark pre-static-migration baseline`)
+- annotated tag `pre-static-migration-2026-07-09`
+
+Both references were pushed before migration files were changed.

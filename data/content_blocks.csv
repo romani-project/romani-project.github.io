@@ -1,0 +1,21 @@
+page,locale,position,title,description,document_file
+language,de,1,Einleitung ,befasst sich mit der genetischen Zugehörigkeit sowie der Wissenschafts- und Sprachgeschichte des Romanes.,L_1_0_romani_indoarisch_5d3816f27b.pdf
+language,de,2,Wörter,erörtert das zweischichtige Lexikon: Entlehnungen aus europäischen Sprachen stehen vor-europäische Lexeme gegenüber.,L_2_0_woerter_2fe381fee8.pdf
+language,de,3,Laute,beschreibt die Phonologie des Romanes mit typischen indoarischen Lauten und Kontaktphänomenen.,L_3_0_laute_f2e55b015b.pdf
+language,de,4,Formen,"beschreibt die Morphologie nach der traditionellen Einteilung in Substantive, Verben und Partikeln.",L_4_0_formen_ae8a05f8cd.pdf
+language,de,5,Sätze,"stellt die Syntax des Romanes vor, das typologisch als (S)VO-Sprache klassifiziert wird.",L_5_0_saetze_531bca906f.pdf
+language,de,6,Dialekte,"beschäftigt sich mit der Pluralität des Romanes, die sich in verschiedenen Dialekten bzw. Varietäten manifestiert.",L_6_0_dialekte_7d8b23237e.pdf
+language,de,7,Situation,"befasst sich mit der soziopolitischen, soziokulturellen und soziolinguistischen Situation des Romanes.",L_7_0_soziolinguistik_0f8925a48a.pdf
+language,en,1,Introduction,deals with genetic affiliation and the history of Romani and Romani linguistics.,L_1_0_romani_indo_aryan_46a3133828.pdf
+language,en,2,Words ,discusses the twofold Romani lexicon: recent loanwords from European languages are opposed by pre-European lexemes.,L_2_0_words_e593fc627b.pdf
+language,en,3,Sounds ,describes the phonology of Romani with typical Indo-Aryan and variety-specific European contact phenomena.,L_3_0_sounds_85d54610dc.pdf
+language,en,4,Forms ,"describes the morphology according to its traditional division into nouns, verbs, and particles.",L_4_0_forms_e7dc0fd002.pdf
+language,en,5,Sentences ,"presents the syntax of Romani, which is typologically classified as an (S)VO language.",L_5_0_sentences_b16c79817f.pdf
+language,en,6,Dialects ,"describes the plurality of Romani, which manifests itself in various dialects or varieties.",L_6_0_dialects_8bb1a0a7e3.pdf
+language,en,7,Situation,"discusses the sociopolitical, sociocultural and sociolinguistic situation of Romani.",L_7_0_sociolinguistics_51468aa8b5.pdf
+austria,de,1,Rom*nija in Österreich,"Wie in vielen anderen, vor allem westeuropäischen Ländern bilden auch die österreichischen Rom*nija keine homogene Gruppe.",AT_Roma_deu_05e2047fb2.pdf
+austria,de,2,Romanes in Österreich,Als Minderheitensprache ohne allgemein akzeptierten Standard ist auch das österreichische Romanes heterogen.,AT_Romani_deu_98d48a41ea.pdf
+austria,de,3,Romanesunterricht in Österreich,Aufgrund der Marginalisierung seiner Verwender*innen hat das Romanes keine Tradition als Unterrichts- und Bildungssprache.,AT_Romani_U_deu_c857191989.pdf
+austria,en,1,Roma in Austria,"As in many other countries, especially in Western Europe, the Austrian Roma are a heterogeneous group.",AT_Roma_eng_be5f64baaf.pdf
+austria,en,2,Romani in Austria,"As a minority language without a generally accepted standard, Austrian Romani is also heterogeneous.",AT_Romani_eng_4cfe532cad.pdf
+austria,en,3,Romani Teaching in Austria,"Due to the marginalisation of its users, Romani has no tradition as a language of instruction and education.",AT_Romani_U_eng_9381b9c411.pdf

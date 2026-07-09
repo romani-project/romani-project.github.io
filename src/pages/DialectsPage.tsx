@@ -1,13 +1,12 @@
 import {Box, Text, useMediaQuery} from "@chakra-ui/react";
 import {Dialect} from "../components/Dialect.tsx";
-import {useStrapiDataWithQuery} from "../strapi/useStrapiData.ts";
-import {ExtractDialects} from "../strapi/strapiDataExtractor.ts";
 import {useTranslation} from "react-i18next";
+import {useArchiveData} from "../data/useArchiveData.ts";
 
 export const DialectsPage = () => {
     const [isMobile] = useMediaQuery("(max-width: 966px)");
     const {t} = useTranslation();
-    const {data, isLoading, error} = useStrapiDataWithQuery(t('dialectsQuery'), ExtractDialects)
+    const {data, isLoading, error} = useArchiveData('dialects')
 
     if (isLoading) {
         return <Text>Loading data...</Text>;

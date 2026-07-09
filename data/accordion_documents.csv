@@ -1,0 +1,88 @@
+page,locale,section_position,position,name,file
+history,de,1,1,Von Indien nach Europa,H_1_0_indien_europa_ce39132b4b.pdf
+history,de,2,1,Ankunft in Europa,H_2_0_ankunft_europa_9561c790fe.pdf
+history,de,2,2,Osmanisches Reich,H_2_1_osmanisches_reich_b61d967f59.pdf
+history,de,2,3,Walachei und Moldau,H_2_2_walachei_moldavien_db31df876d.pdf
+history,de,2,4,Mitteleuropa,H_2_3_mitteleuropa_2f2e5ac42f.pdf
+history,de,2,5,Westeuropa,H_2_4_westeuropa_e77bde9b09.pdf
+history,de,3,1,Österreichisch-Ungarisches Kaiserreich,H_3_1_oesterreich_ungarn_18958f5572.pdf
+history,de,3,2,Das Russische Reich,H_3_2_russisches_reich_5a42ffa6ff.pdf
+history,de,3,3,Die große Razzia gegen die Gitanos,H_3_3_razzia_spanien_10a7f336b8.pdf
+history,de,4,1,Die Zweite Wanderung,H_4_0_zweite_migration_f22820cb1a.pdf
+history,de,4,2,Österreich und Ungarn 1850–1938,H_4_1_oesterreich_ungarn_fcf3f5f92f.pdf
+history,de,4,3,Sowjetunion vor dem Zweiten Weltkrieg,H_4_2_su_vor_ww2_e78ccec55e.pdf
+history,de,5,1,Holocaust,H_5_0_holocaust_5c4fcc6986.pdf
+history,de,5,2,Konzentrationslager,H_5_1_concentration_camps_german_319eca69c8.pdf
+history,de,5,3,Die Nazizeit in Italien,H_5_2_italien_730e008e9c.pdf
+history,de,5,4,Internierung in Frankreich 1940–1946,H_5_3_frankreich_1a31216e7c.pdf
+history,de,5,5,Die Nazizeit in den baltischen Staaten,H_5_4_baltikum_fae05ccc9f.pdf
+history,de,5,6,Deportationen aus Rumänien,H_5_5_rumaenien_84f62316b1.pdf
+history,de,6,1,Die Situation der KZ-Überlebenden,H_6_0_ueberlebende_6f0acda74d.pdf
+history,de,6,2,Staatliche Politik im Kommunismus,H_6_1_kommunismus_e72ceb46f2.pdf
+history,de,6,3,Institutionalisierung und Emanzipation,H_6_2_emanzipation_5d72065b27.pdf
+history,de,7,1,Dritte Migration,H_7_0_dritte_migration_febfb160ea.pdf
+history,en,1,1,From India to Europe,H_1_0_india_europe_75b6facb54.pdf
+history,en,2,1,Arrival in Europe,H_2_0_arrival_europe_ef33ccfaf7.pdf
+history,en,2,2,Ottoman Empire,H_2_1_ottoman_empire_701ded2ca7.pdf
+history,en,2,3,Wallachia and Moldavia,H_2_2_walachia_moldavia_76e47099de.pdf
+history,en,2,4,Central Europe,H_2_3_central_europe_f7c1cc0e8d.pdf
+history,en,2,5,Western Europe,H_2_4_western_europe_7675246727.pdf
+history,en,2,6,Mediterranean Sea Routes,H_2_5_mediterranean_424a72ebfd.pdf
+history,en,3,1,Austro-Hungarian Empire,H_3_1_austria_hungary_c220890af0.pdf
+history,en,3,2,Russian Empire,H_3_2_russian_empire_ac00631727.pdf
+history,en,3,3,The Great Gypsy Round-up in Spain,H_3_3_roundup_spain_c4aa5f52e6.pdf
+history,en,4,1,Second Migration,H_4_0_second_migration_c8b790a5c3.pdf
+history,en,4,2,Austria and Hungary 1850–1938,H_4_1_austria_hungary_1fd52379a3.pdf
+history,en,4,3,Soviet Union Before Word War II,H_4_2_su_to_ww2_f0a4da60cb.pdf
+history,en,5,1,Holocaust,H_5_0_holocaust_ab7bb2085c.pdf
+history,en,5,2,Concentration Camps,H_5_1_concentration_camps_3758d29735.pdf
+history,en,5,3,The Nazi Period in Italy,H_5_2_italy_a1da24d7d0.pdf
+history,en,5,4,Internment in France 1940–1946,H_5_3_france_3b2ee8e13c.pdf
+history,en,5,5,The Nazi Period in the Baltic States,H_5_4_baltic_states_b8003be2a8.pdf
+history,en,5,6,Deportations from Romania,H_5_5_romania_001eb4af34.pdf
+history,en,5,7,Holocaust on the Territory of Czechoslovakia,H_5_6_holocaust_czechoslovakia_474f58e9aa.pdf
+history,en,6,1,The Situation of Concentration Camp Survivors,H_6_0_survivors_3f25a13b92.pdf
+history,en,6,2,State Policies under Communism,H_6_1_communism_0a586f36f2.pdf
+history,en,6,3,Institutionalisation and Emancipation,H_6_2_emancipation_76fa2eedc2.pdf
+history,en,7,1,Third Migration,H_7_0_third_migration_f591128d90.pdf
+culture,shared,1,1,Romani Culture: Introduction,C_1_0_intro_a3f0d326a8.pdf
+culture,shared,1,2,Development of Romani Culture,C_1_1_development_85f0fbd587.pdf
+culture,shared,1,3,A Contemorary Picture of Romani Communities in Eastern Europe,C_1_2_mosaic_c9b560ecec.pdf
+culture,shared,1,4,Romani Muslims in the Balkans,C_1_3_romani_muslims_b7dfa8910b.pdf
+culture,shared,1,5,Education of Romani Children,C_1_4_education_b62fbff467.pdf
+culture,shared,1,6,Relations between Roma and Gadje,C_1_5_roms_vs_gadje_0936e69e6e.pdf
+culture,shared,1,7,Romani Given Names,C_1_6_given_names_d236f67d44.pdf
+culture,shared,1,8,Romani Group Names,C_1_7_group_names_08eae3683b.pdf
+culture,shared,1,9,Social Organisation and Family Structure,C_1_8_social_family_c614d40cc1.pdf
+culture,shared,1,10,Religion and Beliefs,C_1_9_religion_beliefs_629978c362.pdf
+culture,shared,2,1,Cultural variation: introduction,C_2_0_cultural_variation_d78a9e011a.pdf
+culture,shared,2,2,The Romani court,C_2_1_kris_75a04316a9.pdf
+culture,shared,2,3,Godparenthood,C_2_2_godparenthood_f727b49c0c.pdf
+culture,shared,2,4,The evil eye – Jakhendar,C_2_3_evil_eye_52cb02809c.pdf
+culture,shared,2,5,"Roma and the ""New Religions""",C_2_4_new_religions_e9ddd0191c.pdf
+culture,shared,2,6,Bibi and Bibijako Djive in Serbia,C_2_5_bibija_serbia_d8b5f4eb2d.pdf
+culture,shared,2,7,Socio-cultural transformations,C_2_6_migration_culture_1e3daaf919.pdf
+culture,shared,3,1,Romani Groups: Introduction,C_3_0_romani_groups_47e5355843.pdf
+culture,shared,3,2,"The Gabor in Transylvania, Romania",C_3_1_gabor_ca4094c840.pdf
+culture,shared,3,3,Servika Roma in Slovakia and the Czech Republic,C_3_2_servika_dc80864ae7.pdf
+culture,shared,3,4,Vlaxika Rom in Slovakia and the Czech Republic,C_3_3_vlaxika_92362996a6.pdf
+culture,shared,3,5,Travellers in Norway and Sweden,C_3_4_tatare_0cf94edeca.pdf
+culture,shared,3,6,Hungarian Roma in Hungary and Slovakia,C_3_5_hungarian_roma_2e9151d879.pdf
+culture,shared,3,7,Vend Roma in Hungary,C_3_6_vend_roma_70d7f24296.pdf
+culture,shared,3,8,Roma in Estonia,C_3_7_estonian_roma_7d5df44a46.pdf
+culture,shared,3,9,Kaale in Finland,C_3_8_finnish_kaale_c9cbee48d9.pdf
+culture,shared,3,10,The Sepečides from Izmir,C_3_9_sepecides_d1e11f6659.pdf
+culture,shared,3,11,"Hungarian Roma in Transylvania, Romania",C_3_10_hungarian_roma_transylvania_29540c94f0.pdf
+culture,shared,3,12,"Prekmurje Roma, Slovenia",C_3_11_prekmurje_roma_38afd7aad8.pdf
+culture,shared,3,13,Slovak Roma in Transcarpathian Ukraine,C_3_12_transcarpathian_roma_dfcd58018c.pdf
+culture,shared,3,14,Sinti in Hungary,C_3_13_hungarian_sinti_3e25603f94.pdf
+culture,shared,3,15,Kotľaŕa in Russia,C_3_14_kotlara_russia_f77ac8aced.pdf
+culture,shared,3,16,Russian Roma,C_3_15_russian_roma_2d34c47c27.pdf
+culture,shared,3,17,Sinti Communities in Italy,C_3_16_sinti_italy_d4302be7f7.pdf
+culture,shared,3,18,Roma in Colombia,C_3_17_colombian_roma_f8e1e44f6c.pdf
+culture,shared,3,19,Roma and Roma-associated Groups in Turkey,C_3_18_turkey_27e2256d9b.pdf
+culture,shared,3,20,Ashkali Identity,C_3_19_ashkali_498dc86b6e.pdf
+culture,shared,3,21,Balkan Egyptians,C_3_20_balkan_egytians_c5cc92b5b2.pdf
+culture,shared,4,1,Oral Literature,C_4_1_oral_literature_aa9e1a0c75.pdf
+culture,shared,4,2,Texts of Oral Literature,C_4_2_oral_literature_texts_faece43504.pdf
+culture,shared,4,3,Romani Literature,C_4_3_literature_bd4adb51b1.pdf

@@ -1,0 +1,68 @@
+name: Publish archive media
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - .github/workflows/archive-assets.yml
+      - data/media_manifest.csv
+      - scripts/download_archive_assets.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archive-assets
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Create archive release if needed
+        run: |
+          gh release view archive-v1 >/dev/null 2>&1 ||
+            gh release create archive-v1 \
+              --title "Static archive media (archive-v1)" \
+              --notes "Documents and audio files for the database-free Romani Project archive."
+
+      - name: Find existing release assets
+        run: |
+          release_id="$(
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/archive-v1" --jq '.id'
+          )"
+          gh api --paginate \
+            "repos/$GITHUB_REPOSITORY/releases/$release_id/assets?per_page=100" \
+            --jq '.[].name' > /tmp/existing-assets.txt
+
+      - name: Download missing files from the legacy server
+        run: |
+          python3 scripts/download_archive_assets.py \
+            --output-dir /tmp/archive-assets \
+            --exclude-file /tmp/existing-assets.txt
+
+      - name: Upload missing files to GitHub
+        run: |
+          if find /tmp/archive-assets -type f -print -quit | grep -q .; then
+            find /tmp/archive-assets -type f -print0 |
+              xargs -0 -n 20 gh release upload archive-v1 --clobber
+          fi
+
+      - name: Verify release completeness
+        run: |
+          expected="$(($(wc -l < data/media_manifest.csv) - 1))"
+          release_id="$(
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/archive-v1" --jq '.id'
+          )"
+          actual="$(
+            gh api --paginate \
+              "repos/$GITHUB_REPOSITORY/releases/$release_id/assets?per_page=100" \
+              --jq '.[].name' | wc -l
+          )"
+          test "$actual" -eq "$expected"

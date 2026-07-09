@@ -1,13 +1,12 @@
 import {Box, Text, useMediaQuery} from "@chakra-ui/react";
 import {Publications} from "../components/Publications.tsx";
-import {useStrapiDataWithQuery} from "../strapi/useStrapiData.ts";
 import {useTranslation} from "react-i18next";
-import {ExtractPublicationsBook} from "../strapi/strapiDataExtractor.ts";
+import {useArchiveData} from "../data/useArchiveData.ts";
 
 export const PublicationsPage = () => {
     const [isMobile] = useMediaQuery("(max-width: 966px)");
     const {t} = useTranslation();
-    const {data, isLoading, error} = useStrapiDataWithQuery(t('publicationQuery'), ExtractPublicationsBook)
+    const {data, isLoading, error} = useArchiveData('publications')
     if (isLoading) {
         return <Text>Loading data...</Text>;
     }

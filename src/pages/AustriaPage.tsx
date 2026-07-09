@@ -1,14 +1,13 @@
 import {Box, Text, useMediaQuery} from '@chakra-ui/react';
 import {ContentBlock} from "../components/ContentBlock.tsx";
-import {useStrapiDataWithQuery} from '../strapi/useStrapiData.ts';
 import {useTranslation} from "react-i18next";
-import {ExtractContenBlock} from "../strapi/strapiDataExtractor.ts";
+import {useArchiveData} from "../data/useArchiveData.ts";
 
 
 export const AustriaPage = () => {
     const [isMobile] = useMediaQuery("(max-width: 966px)");
     const {t} = useTranslation();
-    const {data, isLoading, error} = useStrapiDataWithQuery(t('austriaQuery'), ExtractContenBlock)
+    const {data, isLoading, error} = useArchiveData('austria')
 
     if (isLoading) {
         return <Text>Loading data...</Text>;

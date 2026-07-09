@@ -1,13 +1,12 @@
 import {Box, Text, useMediaQuery} from '@chakra-ui/react';
 import {ContentBlockAccordion} from "../components/ContentBlockAccordion.tsx";
-import {useStrapiDataWithQuery} from "../strapi/useStrapiData.ts";
 import {useTranslation} from "react-i18next";
-import {ExtractContentBlockAccordion} from "../strapi/strapiDataExtractor.ts";
+import {useArchiveData} from "../data/useArchiveData.ts";
 
 export const HistoryPage = () => {
     const [isMobile] = useMediaQuery("(max-width: 966px)");
     const {t} = useTranslation();
-    const {data, isLoading, error} = useStrapiDataWithQuery(t('historyQuery'), ExtractContentBlockAccordion)
+    const {data, isLoading, error} = useArchiveData('history')
     if (isLoading) {
         return <Text>Loading data...</Text>;
     }
