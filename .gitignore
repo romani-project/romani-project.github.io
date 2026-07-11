@@ -16,6 +16,7 @@ __pycache__/
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
+.playwright-mcp/
 .idea
 .DS_Store
 *.suo
