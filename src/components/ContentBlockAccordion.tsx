@@ -7,7 +7,6 @@ import {
     Box,
     Flex,
     Image,
-    Link,
     List,
     ListItem,
     Text,
@@ -15,6 +14,7 @@ import {
 } from '@chakra-ui/react';
 import {IContentBlockAccordionBlocks} from "../interfaces/IContentBlockAccordion.ts";
 import pdfLinkIcon from "../assets/RP_Icon_PDF-Blau.svg";
+import {ArchiveLink} from "./ArchiveLink";
 
 export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
         const [isMobile] = useMediaQuery("(max-width: 1200px)")
@@ -28,9 +28,8 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                 {Object.entries(props.PdfData).map(([key, {name, link}]) => (
                     <>
                         <ListItem key={key} borderTop="1px solid #E2E8F0" margin="0">
-                            <Link
+                            <ArchiveLink
                                 href={link}
-                                isExternal
                                 display={'flex'}
                                 alignItems={'center'}
                                 marginLeft={isMobile ? 'var(--content-margin-left-mobile)' : 'var(--content-margin-left)'}
@@ -47,7 +46,7 @@ export const ContentBlockAccordion = (props: IContentBlockAccordionBlocks) => {
                                     alt="Icon"
                                     width={25}
                                     height={25}
-                                /> </Link>
+                                /> </ArchiveLink>
                         </ListItem>
                     </>
                 ))}

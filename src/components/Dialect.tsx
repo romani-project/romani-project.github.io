@@ -3,6 +3,7 @@ import {IDialect, IDialectText, IMaterial} from "../interfaces/IDialect.ts";
 import {AccordionPanel, Box, Flex, Image, Link, Text, useMediaQuery} from "@chakra-ui/react";
 import pdfLinkIcon from "../assets/RP_Icon_PDF-Blau.svg";
 import {useTranslation} from "react-i18next";
+import {ArchiveLink} from "./ArchiveLink.tsx";
 
 
     export const Dialect = ({dialect}): IDialect => {
@@ -59,34 +60,34 @@ import {useTranslation} from "react-i18next";
                                     <Flex direction={isMobile ? "column" : "row"} maxWidth={850}>
                                         <Box flex={2}><Text marginY={0} fontWeight={600}>{datum.title}</Text></Box>
                                         <Box flex={2}>
-                                            <Link href={datum.transcriptionLink} isExternal display="flex" alignItems="center" color={'var(--romani-blue)'}>
+                                            <ArchiveLink href={datum.transcriptionLink} display="flex" alignItems="center" color={'var(--romani-blue)'}>
                                                 Transcription
                                                 <Image
                                                     src={pdfLinkIcon}
                                                     alt="Icon"
                                                     boxSize={24} // Ensure this is a string with units to avoid confusion
                                                 />
-                                            </Link>
+                                            </ArchiveLink>
                                         </Box>
                                         <Box flex={2}>
-                                            <Link href={datum.transcriptTranslationLink} isExternal display="flex" alignItems="center" color={'var(--romani-blue)'}>
+                                            <ArchiveLink href={datum.transcriptTranslationLink} display="flex" alignItems="center" color={'var(--romani-blue)'}>
                                                 Translation
                                                 <Image
                                                     src={pdfLinkIcon}
                                                     alt="Icon"
                                                     boxSize={24} // Ensure this is a string with units to avoid confusion
                                                 />
-                                            </Link>
+                                            </ArchiveLink>
                                         </Box>
                                         <Box flex={2}>
-                                            <Link href={datum.audioLink} isExternal display="flex" alignItems="center" color={'var(--romani-blue)'}>
+                                            <ArchiveLink href={datum.audioLink} display="flex" alignItems="center" color={'var(--romani-blue)'}>
                                                 Audio
                                                 <Image
                                                     src={pdfLinkIcon}
                                                     alt="Icon"
                                                     boxSize={24} // Ensure this is a string with units to avoid confusion
                                                 />
-                                            </Link>
+                                            </ArchiveLink>
                                         </Box>
                                     </Flex>
                                 </Box>
@@ -108,14 +109,14 @@ import {useTranslation} from "react-i18next";
                             {dialect.materials.map((datum: IMaterial) => {
                                 return (
                                     <Box flex={1}>
-                                        <Link href={datum.pdfLink} isExternal display="flex" alignItems="left" color={'var(--romani-blue)'}>
+                                        <ArchiveLink href={datum.pdfLink} display="flex" alignItems="left" color={'var(--romani-blue)'}>
                                             {datum.pdfName}
                                             <Image
                                                 src={pdfLinkIcon}
                                                 alt="Icon"
                                                 boxSize={24} // Ensure this is a string with units to avoid confusion
                                             />
-                                        </Link>
+                                        </ArchiveLink>
                                     </Box>
                                 )
                             })}

@@ -1,5 +1,6 @@
-import {Box, Flex, Image, Link, Text, useMediaQuery} from '@chakra-ui/react';
+import {Box, Flex, Image, Text, useMediaQuery} from '@chakra-ui/react';
 import pdfLinkIcon from '../assets/RP_Icon_PDF-Blau.svg';
+import {ArchiveLink} from './ArchiveLink';
 
 // @ts-ignore
 export const ContentBlock = ({headerContent: title, textContent: info, downloadLink: pdfLink}) => {
@@ -48,14 +49,14 @@ export const ContentBlock = ({headerContent: title, textContent: info, downloadL
                             {info}
                         </Text>
                     </Box>
-                    <Link href={pdfLink} isExternal>
+                    <ArchiveLink href={pdfLink}>
                         <Image
                             src={pdfLinkIcon}
                             alt="Icon"
                             width={35}
                             height={35}
                         />
-                    </Link>
+                    </ArchiveLink>
                 </Flex>
             )}
             {!isMobile && (
@@ -71,13 +72,13 @@ export const ContentBlock = ({headerContent: title, textContent: info, downloadL
                             {info}
                         </Text>
                     </Box>
-                    <Link href={pdfLink} isExternal>
+                    <ArchiveLink href={pdfLink}>
                         <Image
                             src={pdfLinkIcon}
                             alt="Icon"
                             width={35}
                             height={35}
-                        /> </Link>
+                        /> </ArchiveLink>
                 </>
             )}
         </Flex>

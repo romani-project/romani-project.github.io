@@ -1,6 +1,7 @@
-import {AccordionPanel, Box, Flex, Link, Spacer, Text, useMediaQuery} from "@chakra-ui/react";
+import {AccordionPanel, Box, Flex, Spacer, Text, useMediaQuery} from "@chakra-ui/react";
 import {IPublicationsProps} from "../interfaces/IPublicationBook.ts";
 import {CustomAccordion} from "./CustomAccordion.tsx";
+import {ArchiveLink} from "./ArchiveLink.tsx";
 
 export const Publications = ({books, title}: IPublicationsProps) => {
     const [isMobile] = useMediaQuery('(max-width: 750px)');
@@ -24,17 +25,17 @@ export const Publications = ({books, title}: IPublicationsProps) => {
                                 {item.Author || item.Authors}
                             </Text>
                             {item.PdfLinks && item.PdfLinks.length > 0 ? (<>
-                                <Link href={item.PdfLinks[0]} isExternal color="var(--romani-blue)">
+                                <ArchiveLink href={item.PdfLinks[0]} color="var(--romani-blue)">
                                     {item.Title}
-                                </Link>
+                                </ArchiveLink>
                                 {item.PdfLinks.length > 1 && (<Box mt={2}>
-                                    <Link href={item.PdfLinks[1]} isExternal color="var(--romani-blue)">
+                                    <ArchiveLink href={item.PdfLinks[1]} color="var(--romani-blue)">
                                         {`${item.Title}_deu`}
-                                    </Link>
+                                    </ArchiveLink>
                                 </Box>)}
-                            </>) : item.URL ? (<Link href={item.URL} isExternal color="var(--romani-blue)">
+                            </>) : item.URL ? (<ArchiveLink href={item.URL} color="var(--romani-blue)">
                                 {item.Title}
-                            </Link>) : (<Text>{item.Title}</Text>)}
+                            </ArchiveLink>) : (<Text>{item.Title}</Text>)}
                             <Box h={17}></Box>
                         </Box>
                         <Spacer/>
