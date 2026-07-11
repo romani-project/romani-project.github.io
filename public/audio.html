@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[romani] project audio</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --romani-blue: #0057a8;
+      }
+
+      body {
+        margin: 0;
+        color: #111;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.5;
+        background: #fff;
+      }
+
+      main {
+        width: min(760px, calc(100vw - 40px));
+        margin: 48px auto;
+      }
+
+      h1 {
+        margin: 0 0 24px;
+        font-size: clamp(1.4rem, 4vw, 2rem);
+        font-weight: 600;
+      }
+
+      audio {
+        width: 100%;
+      }
+
+      a {
+        color: var(--romani-blue);
+      }
+
+      .fallback {
+        margin-top: 20px;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 id="title">Audio</h1>
+      <audio id="player" controls preload="metadata"></audio>
+      <p class="fallback">
+        <a id="original" target="_blank" rel="noopener noreferrer">Open original audio file</a>
+      </p>
+      <p id="error" hidden>Invalid or missing audio URL.</p>
+    </main>
+
+    <script>
+      const allowedPrefix = 'https://github.com/romani-project/romani-project.github.io/releases/download/archive-v1/';
+      const params = new URLSearchParams(window.location.search);
+      const src = params.get('src') || '';
+      const title = params.get('title') || 'Audio';
+      const titleEl = document.getElementById('title');
+      const player = document.getElementById('player');
+      const original = document.getElementById('original');
+      const error = document.getElementById('error');
+
+      document.title = `${title} – [romani] project`;
+      titleEl.textContent = title;
+
+      if (src.startsWith(allowedPrefix)) {
+        player.src = src;
+        original.href = src;
+      } else {
+        player.hidden = true;
+        original.hidden = true;
+        error.hidden = false;
+      }
+    </script>
+  </body>
+</html>
