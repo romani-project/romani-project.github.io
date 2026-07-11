@@ -4,11 +4,12 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --open /index.vite.html",
     "data:build": "python3 scripts/build_static_data.py",
     "data:check": "python3 scripts/build_static_data.py --check",
-    "build": "npm run data:build && vite build",
-    "simple-build": "vite build",
+    "build": "npm run data:build && vite build && node scripts/finalize_vite_build.mjs",
+    "publish:root": "npm run build && node scripts/publish_pages_root.mjs",
+    "simple-build": "vite build && node scripts/finalize_vite_build.mjs",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview"
   },
